@@ -18,7 +18,19 @@ The backend freshly verifies app_metadata.role=admin; the cached frontend flag o
 
 Customer banking remains KYC gated. Staff access is checked independently of their own customer KYC. No bypass/demo data is included in the production frontend. The optional local synthetic QA host is outside this repository.
 
-## Run and verify
+## Run the Electron app
+
+Start [Flenta_Backend](https://github.com/marrttao/Flenta_Backend) locally, then run these commands from the desktop checkout with Node.js 22.12+:
+
+    npm ci
+    npm run desktop:install
+    npm run desktop
+
+Electron builds the React renderer into `dist-electron`, serves it on `127.0.0.1:5191` and routes `/api` requests to the backend at `http://127.0.0.1:5080`. Set `FLENTA_DESKTOP_API` before starting Electron if the backend uses another local port. This startup does not require a separate Vite development server.
+
+The app uses a separate Electron profile. Finish Didit verification in your system browser or on your phone, then refresh the verification status in Flenta. Email links use the frontend URL configured by the backend. The commands above run the app from source.
+
+## Run the renderer in a browser and verify
 
     npm ci
     npm run dev
