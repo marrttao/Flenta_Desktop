@@ -1,8 +1,9 @@
 import type { FormEvent, ReactNode } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import '../../../assets/fonts/manrope/manrope.css'
 import { useAuth } from '../../auth/providers/authContext'
 import { useWorkspaceText } from '../model/useWorkspaceText'
+import { DesktopHistory } from './DesktopHistory'
 import { Icon, LogoMark, type IconName } from './Icon'
 import styles from './Workspace.module.css'
 import { ProfileAvatar } from './ProfileAvatar'
@@ -14,7 +15,6 @@ const sections: { id: WorkspaceSection; to: string; icon: IconName; en: string; 
   { id: 'cards', to: '/cards', icon: 'card', en: 'Cards', uk: 'Картки' },
   { id: 'transfers', to: '/transfers', icon: 'transfer', en: 'Transfers', uk: 'Перекази' },
   { id: 'exchange', to: '/exchange', icon: 'exchange', en: 'Currency exchange', uk: 'Обмін валют' },
-  { id: 'savings', to: '/savings', icon: 'savings', en: 'Savings', uk: 'Накопичення' },
   { id: 'support', to: '/support', icon: 'help', en: 'Support', uk: 'Допомога' },
   { id: 'settings', to: '/settings', icon: 'gear', en: 'Settings', uk: 'Налаштування' },
 ]
@@ -32,20 +32,26 @@ interface WorkspaceLayoutProps {
   section: WorkspaceSection
   title?: string
   subtitle?: string
+  homeBreadcrumb?: boolean
   actions?: ReactNode
   children: ReactNode
 }
 
-export function WorkspaceLayout({ section, title, subtitle, actions, children }: WorkspaceLayoutProps) {
+export function WorkspaceLayout({ section, title, subtitle, homeBreadcrumb, actions, children }: WorkspaceLayoutProps) {
   const { user } = useAuth()
   const { text: t } = useWorkspaceText()
   const navigate = useNavigate()
-  const home = section === 'home'
+  const location = useLocation()
+  const historySearch = location.pathname === '/transactions'
+  const searchValue = historySearch ? new URLSearchParams(location.search).get('q') || '' : ''
+  const home = section === 'home' && !homeBreadcrumb
+  const navSection = section === 'savings' ? 'home' : section
 
   function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const query = String(new FormData(event.currentTarget).get('q') || '').trim()
-    navigate(query ? `/support?${new URLSearchParams({ q: query })}` : '/support')
+    const destination = historySearch ? '/transactions' : '/support'
+    navigate(query ? destination + '?' + new URLSearchParams({ q: query }) : destination)
   }
 
   const avatar = user && <span className={styles.avatar}><ProfileAvatar initials={initialsOf(user.displayName)}/></span>
@@ -55,7 +61,7 @@ export function WorkspaceLayout({ section, title, subtitle, actions, children }:
     <aside className={styles.sidebar}>
       <Link to="/" className={styles.logo} aria-label="Flenta"><LogoMark className={styles.logoMark}/><span className={styles.logoText} aria-hidden="true">flenta</span></Link>
       <nav className={styles.nav} aria-label={t('Main navigation', 'Основна навігація')}>
-        {sections.map(item => <Link key={item.id} to={item.to} className={styles.navItem} aria-current={item.id === section ? 'page' : undefined}>
+        {sections.map(item => <Link key={item.id} to={item.to} className={styles.navItem} aria-current={item.id === navSection ? homeBreadcrumb ? 'location' : 'page' : undefined}>
           <Icon name={item.icon} size={24}/>{t(item.en, item.uk)}
         </Link>)}
       </nav>
@@ -63,10 +69,11 @@ export function WorkspaceLayout({ section, title, subtitle, actions, children }:
     </aside>
     <div className={styles.main}>
       <header className={styles.topbar}>
+        <DesktopHistory/>
         <form role="search" className={styles.search} onSubmit={search}>
           <Icon name="search" size={18}/>
-          <label className={styles.srOnly} htmlFor="workspace-search">{t('Search help articles', 'Пошук у довідці')}</label>
-          <input id="workspace-search" name="q" type="search" maxLength={100} placeholder={home ? '' : t('Search anything', 'Шукати будь-що')}/>
+          <label className={styles.srOnly} htmlFor="workspace-search">{historySearch ? t('Search transactions', 'Пошук операцій') : t('Search help articles', 'Пошук у довідці')}</label>
+          <input id="workspace-search" key={location.pathname + searchValue} defaultValue={searchValue} name="q" type="search" maxLength={100} placeholder={home ? '' : t('Search anything', 'Шукати будь-що')}/>
         </form>
         <div className={styles.account}>
           {user ? <Link to="/settings" className={styles.accountLink} aria-label={t('Open your settings', 'Відкрити налаштування')}>
@@ -80,7 +87,10 @@ export function WorkspaceLayout({ section, title, subtitle, actions, children }:
       </header>
       <main className={styles.page}>
         <div className={styles.pageInner}>
-          {title && <div className={styles.pageHeader}>
+          {homeBreadcrumb && title && <nav className={styles.breadcrumb} aria-label={t('Breadcrumb', 'Шлях до сторінки')}>
+            {section === 'settings' ? <Link to="/settings">{t('Settings', 'Налаштування')}</Link> : <Link to="/">{t('Home', 'Головна')}</Link>}<span aria-hidden="true">/</span><span aria-current="page">{title}</span>
+          </nav>}
+          {title && <div className={homeBreadcrumb ? `${styles.pageHeader} ${styles.breadcrumbHeader}` : styles.pageHeader}>
             <div><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</div>
             {actions && <div className={styles.pageActions}>{actions}</div>}
           </div>}

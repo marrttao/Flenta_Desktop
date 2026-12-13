@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useAuth } from '../../auth/providers/authContext'
-import { useTranslation } from '../../localization'
+import { useWorkspaceText } from '../../workspace/model/useWorkspaceText'
 import { createBankingApi, createIdempotentRequest } from '../../banking/api/bankingApi.js'
 import { bankingError } from '../../banking/utils/banking.js'
 import { financeApi } from '../../finance/api/financeApi.js'
@@ -20,17 +20,11 @@ export interface Goal {
 }
 export interface Analytics { currencies: { currency: string; expenses: number; purchases: number }[] }
 export interface TransferQuote { amount: number; fee: number; total: number; currency: string; sufficientFunds: boolean }
-export type DashboardAction = 'topup' | 'statement' | null
-const moneyNumber = new Intl.NumberFormat('uk-UA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 const empty = { accounts: [] as Account[], cards: [] as Card[], transactions: [] as Transaction[] }
 
-export function useDashboard() {
+export function useDashboard(query?: string) {
   const { user, request, logout } = useAuth()
-  const { language } = useTranslation()
-  const text = useCallback((en: string, uk: string) => language === 'uk' ? uk : en, [language])
-  const locale = { en: 'en-US', uk: 'uk-UA', pl: 'pl-PL', de: 'de-DE' }[language]
-  // Figma money format: "40 543,20 UAH" (space-grouped, decimal comma, ISO code after the amount).
-  const format = useCallback((value: number, currency: string) => `${moneyNumber.format(value)} ${currency}`, [])
+  const { text, locale, format } = useWorkspaceText()
   const bank = useMemo(() => createBankingApi(request), [request])
   const operation = useMemo(() => createIdempotentRequest(request), [request])
   const [data, setData] = useState(empty)
@@ -47,7 +41,6 @@ export function useDashboard() {
   const [accountId, setAccountId] = useState('')
   const [cardId, setCardId] = useState('')
   const [offset, setOffset] = useState(0)
-  const [action, setActionState] = useState<DashboardAction>(null)
   const generation = useRef(0)
   const inFlight = useRef(false)
   const selectedCard = data.cards.find(c => c.id === cardId) ?? data.cards[0]
@@ -62,7 +55,7 @@ export function useDashboard() {
     setLoading(true)
     const { from, through } = currentMonthRange()
     const results = await Promise.allSettled([
-      bank.snapshot(offset), financeApi.goals(request), financeApi.analytics(request, from, through), request<{defaultCurrency:string}>('/api/settings'),
+      bank.snapshot(offset, query || '', query !== undefined), financeApi.goals(request), financeApi.analytics(request, from, through), request<{defaultCurrency:string}>('/api/settings'),
     ])
     if (current !== generation.current) return
     const [snapshot, savings, spending,settings] = results
@@ -74,7 +67,7 @@ export function useDashboard() {
     if (spending.status === 'fulfilled') { setAnalytics(spending.value as Analytics); setAnalyticsError('') }
     else setAnalyticsError(bankingError(spending.reason))
     setLoading(false)
-  }, [user, bank, request, offset])
+  }, [user, bank, request, offset, query])
 
   useEffect(() => {
     void refresh()
@@ -105,12 +98,8 @@ export function useDashboard() {
   function selectAccount(id: string) { setAccountId(id); setCardId('') }
   function selectCard(card: Card) { setAccountId(card.accountId); setCardId(card.id) }
   function clearFeedback() { setError(''); setNotice('') }
-  function setAction(value: DashboardAction) {
-    if (value) clearFeedback()
-    setActionState(value)
-  }
   return { ...data, user, request, logout, bank, operation, finance: financeApi, goals, analytics,
     loading, loaded, busy, disabled, error, setError, goalsError, analyticsError, notice, offset, setOffset,
-    activeAccount, activeCard, selectAccount, selectCard, action, setAction, clearFeedback, refresh, run, format, locale, text }
+    activeAccount, activeCard, selectAccount, selectCard, clearFeedback, refresh, run, format, locale, text }
 }
 export type DashboardModel = ReturnType<typeof useDashboard>

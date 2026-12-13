@@ -5,9 +5,9 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', 'dist-electron', 'backend-*/**', 'mobile-review/**']),
+  globalIgnores(['dist', 'dist-electron', 'release', 'backend-*/**', 'mobile-review/**']),
   {
-    files: ['electron/**/*.mjs'],
+    files: ['electron/**/*.{mjs,cjs}'],
     extends: [js.configs.recommended],
     languageOptions: { globals: globals.node },
   },

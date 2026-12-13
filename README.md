@@ -26,7 +26,19 @@ Start [Flenta_Backend](https://github.com/marrttao/Flenta_Backend) locally, then
     npm run desktop:install
     npm run desktop
 
-Electron builds the React renderer into `dist-electron`, serves it on `127.0.0.1:5191` and routes `/api` requests to the backend at `http://127.0.0.1:5080`. Set `FLENTA_DESKTOP_API` before starting Electron if the backend uses another local port. This startup does not require a separate Vite development server.
+The desktop build precompiles the React renderer into `dist-electron`. Electron serves this bundle inside its own session at the logical origin `http://127.0.0.1:5191`. There is no listening HTTP server or Vite runtime. Requests under `/api/` go to `http://127.0.0.1:5080` by default. Set the process environment variable `FLENTA_DESKTOP_API` before launch to use a different backend. Supply only an HTTPS origin or a local HTTP origin on 127.0.0.1 without credentials, paths, query strings or fragments. The browser setting VITE_API_BASE_URL does not control Electron.
+
+Use the toolbar arrows, Alt+Left/Right on Windows or Command+[ and Command+] on macOS. The sandboxed preload exposes only back, forward and a subscription to history availability. Main checks the originating window, frame, URL and requested direction.
+
+## Desktop releases
+
+Run `npm ci` with Node 22.12+ on the target OS. Run `npm run desktop:install` for local source launches. Run `npm run typecheck`, `npm run lint` and `npm test` before packaging.
+
+- Windows x64 — `npm run dist:win` produces the NSIS installer in `release/`. Without a Windows code signing certificate this build is unsigned.
+- macOS — `npm run dist:mac` builds separate arm64 and x64 DMGs in `release/`. Use a Mac with Xcode command-line tools and an Apple Developer Program membership for distribution. Install a Developer ID Application certificate and private key in the signing keychain. Hardened runtime and JIT entitlements are configured in this project.
+- For notarization, supply APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD and APPLE_TEAM_ID from the release environment. Never store signing secrets in the renderer or in Git. Electron Builder uses notarytool after signing when credentials are supplied. Check both builds with `codesign --verify --deep --strict --verbose=2 "Flenta.app"`, `xcrun stapler validate "Flenta.app"` and `spctl --assess --type execute --verbose "Flenta.app"` on macOS. Packaging does not publish artifacts.
+
+The packaged application needs a running Flenta API with the current database migrations. The installer contains no server or test credentials.
 
 The app uses a separate Electron profile. Finish Didit verification in your system browser or on your phone, then refresh the verification status in Flenta. Email links use the frontend URL configured by the backend. The commands above run the app from source.
 

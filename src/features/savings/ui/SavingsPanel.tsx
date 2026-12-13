@@ -48,7 +48,7 @@ export function SavingsPanel({ model: m }: { model: DashboardModel }) {
   const selected = m.goals.find(g => g.id === selectedId)
   const active = m.goals.filter(g => !g.archived)
   return <section className={styles.savings} id="dashboard-savings">
-    <header className={styles.sectionHeading}><div><h2><Icon name="savings"/>{t('Piggy bank', 'Накопичення')}</h2><p>{t('Little by little, closer to your goals.', 'Крок за кроком — ближче до своєї мети.')}</p></div><button className={styles.secondary} type="button" disabled={m.disabled || !m.accounts.length} onClick={() => { m.clearFeedback(); setCreating(true) }}><Icon name="plus"/>{t('New goal', 'Нова ціль')}</button></header>
+    <header className={styles.sectionHeading}><h2><Icon name="savings"/>{t('Savings goals', 'Цілі накопичення')}</h2><button className={styles.secondary} type="button" disabled={m.disabled || !m.accounts.length} onClick={() => { m.clearFeedback(); setCreating(true) }}><Icon name="plus"/>{t('New goal', 'Нова ціль')}</button></header>
     {m.goalsError ? <p className={styles.error} role="alert">{m.goalsError}</p> : active.length ? <div className={styles.goalsGrid}>{active.map(goal => <button key={goal.id} className={styles.goalCard} type="button" onClick={() => { m.clearFeedback(); setSelectedId(goal.id) }}>
       <span className={styles.goalHeader}><span className={styles.goalIcon}><Icon name="savings"/></span><span className={styles.chip}>{goal.mode === 'RoundUp' ? t('Round-ups', 'Округлення') : goal.mode === 'Percentage' ? `${goal.percentage}%` : t('Manual', 'Вручну')}</span></span>
       <strong>{goal.name}</strong><span className={styles.goalBalance}>{m.format(goal.balance, goal.currency)} <small>/ {m.format(goal.target, goal.currency)}</small></span>

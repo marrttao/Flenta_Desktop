@@ -63,7 +63,7 @@ export function CurrencyExchangePage() {
   const expired = quote ? now >= Date.parse(quote.expiresAt) : false
   const secondsLeft = quote ? Math.max(0, Math.round((Date.parse(quote.expiresAt) - now) / 1000)) : 0
   const bars = Object.entries(rates?.uahPerUnit ?? {}).map(([currency, value]) => ({ currency, value })).sort((a, b) => b.value - a.value).slice(0, 8)
-  const rateNumber = (value: number) => new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 4 }).format(value)
+  const rateNumber = (value: number) => new Intl.NumberFormat(m.locale, { maximumFractionDigits: 4 }).format(value)
 
   function choose(next: Partial<typeof pick>) { setPick(current => ({ ...current, ...next })); setQuote(null) }
 
@@ -114,7 +114,7 @@ export function CurrencyExchangePage() {
         <p className={styles.balance}>{destination ? m.format(destination.balance, destination.currency) : '—'}</p>
         <span className={styles.amountLabel}>{t('Choice of amount', 'Сума обміну')}</span>
         <div className={styles.amountField} aria-live="polite">
-          <output>{quote ? new Intl.NumberFormat('uk-UA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(quote.receivedAmount) : '—'}</output>
+          <output>{quote ? new Intl.NumberFormat(m.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(quote.receivedAmount) : '—'}</output>
           {destination && <Flag currency={destination.currency}/>}
         </div>
       </section>

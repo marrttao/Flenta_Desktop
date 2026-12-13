@@ -1,5 +1,5 @@
 /* Currency exchange (Figma: app Desktop › Laptop · Currency exchange, 1440×1024). Offsets are relative to the page title. */
-.pair { display: grid; grid-template-columns: 400px minmax(60px, 1fr) 400px; align-items: start; margin-top: 32px; padding: 0 40px; }
+.pair { display: grid; grid-template-columns: minmax(0, 400px) minmax(76px, 1fr) minmax(0, 400px); align-items: start; margin-top: 32px; padding: 0 40px; }
 .side { height: 280px; padding: 20px 24px 0; border-radius: 16px; background: #20202c; }
 .sideFrom { background: #332c54; }
 .sideHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; height: 25px; }
@@ -20,7 +20,7 @@
 .swap:hover:not(:disabled) { background: #3d3466; }
 
 h2.ratesTitle { margin: 38px 0 0; font-size: 18px; font-weight: 600; line-height: 25px; }
-.rates { display: grid; grid-template-columns: 768px minmax(0, 1fr); min-height: 364px; margin-top: 21px; border-radius: 16px; background: #20202c; }
+.rates { display: grid; grid-template-columns: minmax(0, 768fr) minmax(0, 368fr); min-height: 364px; margin-top: 21px; border-radius: 16px; background: #20202c; }
 .chartArea { padding: 30px 22px 27px 16px; border-right: 1px solid #3d3b4d; }
 .quote { display: flex; flex-direction: column; padding: 26px 24px 32px 24px; }
 .rate { margin: 0 0 0 8px; font-size: 22px; font-weight: 600; line-height: 30px; }

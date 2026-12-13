@@ -1,8 +1,8 @@
-import { createContext, useCallback, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useEffect, useCallback, useMemo, useState, type ReactNode } from 'react';
 
 import { getByPath } from '../utils/getByPath';
 
-import { DEFAULT_LANGUAGE, type Language } from '../utils/languages';
+import { DEFAULT_LANGUAGE, isSupportedLanguage, type Language } from '../utils/languages';
 
 import en from '../../../locales/en.json';
 import pl from '../../../locales/pl.json';
@@ -38,7 +38,18 @@ const LocalizationContext = createContext<LocalizationContextValue | null>(null)
 
 function LocalizationProvider({ children, defaultLanguage = DEFAULT_LANGUAGE }: LocalizationProvidersProps)
 {
-	const [language, setLanguage] = useState<Language>(defaultLanguage);
+	const [language, setLanguage] = useState<Language>(() => {
+		try {
+			const saved = localStorage.getItem('flenta.language') ?? '';
+			if (isSupportedLanguage(saved)) return saved;
+		} catch { /* Storage may be disabled. */ }
+		return defaultLanguage;
+	});
+
+	useEffect(() => {
+		document.documentElement.lang = language;
+		try { localStorage.setItem('flenta.language', language); } catch { /* Keep the in-memory choice. */ }
+	}, [language]);
 
 	const translate = useCallback
 	(

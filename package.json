@@ -1,18 +1,21 @@
 {
   "name": "flenta_desktop",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "main": "electron/main.mjs",
   "scripts": {
     "dev": "vite",
-    "desktop": "electron .",
+    "desktop": "npm run build:desktop && electron .",
     "desktop:install": "install-electron",
     "build": "vite build",
     "test": "node --test tests/*.test.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:desktop": "vite build --mode desktop --outDir dist-electron",
+    "dist:win": "npm run build:desktop && electron-builder --win nsis --x64 --publish never",
+    "dist:mac": "npm run build:desktop && electron-builder --mac dmg --arm64 --x64 --publish never"
   },
   "dependencies": {
     "@didit-protocol/sdk-web": "0.5.3",
@@ -29,11 +32,44 @@
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",
     "electron": "45.5.0",
+    "electron-builder": "26.18.0",
     "eslint": "^10.10.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.6",
     "globals": "^17.12.0",
     "typescript": "5.9.3",
     "vite": "^8.3.0"
+  },
+  "description": "Flenta desktop banking sandbox",
+  "author": "Flenta",
+  "build": {
+    "appId": "com.flenta.desktop",
+    "productName": "Flenta",
+    "asar": true,
+    "npmRebuild": false,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "dist-electron/**/*",
+      "!node_modules/**/*"
+    ],
+    "icon": "build/icon.png",
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "category": "public.app-category.finance",
+      "target": "dmg",
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist"
+    }
   }
 }

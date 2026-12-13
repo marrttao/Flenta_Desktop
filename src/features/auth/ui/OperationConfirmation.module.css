@@ -1,0 +1,5 @@
+.demo { display:flex; align-items:center; justify-content:space-between; padding:16px; background:#30275c; border-radius:12px; }
+.demo strong { font-size:22px; letter-spacing:.18em; font-variant-numeric:tabular-nums; }
+.actions { display:flex; justify-content:flex-end; gap:12px; }
+.actions button { padding:12px 22px; background:transparent; border:1px solid #584e79; color:#fff; border-radius:12px; }
+.actions button[type=submit] { background:#4f3cfb; }

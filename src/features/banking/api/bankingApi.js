@@ -15,10 +15,10 @@ export function createIdempotentRequest(request, newKey = () => crypto.randomUUI
 export function createBankingApi(request) {
   const operation = createIdempotentRequest(request)
   return {
-    snapshot: async (offset = 0) => {
+    snapshot: async (offset = 0, query = '', history = false) => {
       const [accounts, cards, transactions] = await Promise.all([
         request('/api/accounts'), request('/api/cards'),
-        request(`/api/transactions?offset=${offset}&limit=20`),
+        request(`/api/transactions?offset=${offset}&limit=${history ? 21 : 20}${query ? '&q=' + encodeURIComponent(query) : ''}`),
       ])
       return { accounts, cards, transactions }
     },

@@ -4,7 +4,7 @@
 .statusUnknown { background: #332c54; color: #b9b5c9; }
 
 /* Help center search 1136×156 */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 508px); align-items: start; height: 156px; padding: 29px 28px 0; border-radius: 16px; background: #332c54; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 508px); gap: 16px; align-items: start; min-height: 156px; padding: 29px 28px 24px; border-radius: 16px; background: var(--brand-gradient); }
 .hero h2.heroTitle { font-size: 28px; font-weight: 600; line-height: 38px; }
 .hero p { margin: 13px 0 0; font-size: 14px; line-height: 19px; }
 .heroSearch { display: flex; align-items: center; gap: 14px; height: 56px; margin-top: 21px; padding: 0 18px; border: 1px solid #3d3b4d; border-radius: 12px; background: #30275c; color: #f4f2fa; }

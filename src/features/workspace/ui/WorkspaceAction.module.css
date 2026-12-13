@@ -1,0 +1,94 @@
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 720fr) minmax(0, 392fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.form {
+  min-height: clamp(460px, calc(100svh - 384px), 640px);
+  display: flex;
+  flex-direction: column;
+}
+
+.form h2, .summary h2 {
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.fields {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  margin: 24px 0;
+  padding: 0;
+  border: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: auto;
+}
+
+.actions .confirm {
+  min-width: min(100%, 250px);
+  justify-content: flex-start;
+  background: var(--accent);
+  color: var(--on-chip);
+}
+
+.actions .confirm:hover:not(:disabled) {
+  background: #c0b5ff;
+}
+
+.actions .cancel {
+  min-width: 150px;
+  justify-content: flex-start;
+}
+
+.summary {
+  min-height: 250px;
+}
+
+.summary p {
+  margin: 16px 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.summary dl {
+  display: grid;
+  gap: 4px;
+  margin: 36px 0 0;
+}
+
+.summary dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.summary dd {
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.completion {
+  display: flex;
+  flex-direction: column;
+  max-width: 720px;
+  min-height: 320px;
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form, .summary {
+    min-height: 0;
+  }
+}
