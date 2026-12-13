@@ -1,67 +1,25 @@
-import { app, BrowserWindow, dialog, shell } from 'electron'
+import { app, BrowserWindow, dialog, ipcMain, session, shell } from 'electron'
 import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { build, preview } from 'vite'
-
-const root = fileURLToPath(new URL('../', import.meta.url))
-const outDir = join(root, 'dist-electron')
-const host = '127.0.0.1'
-const port = 5191
-const rendererOrigin = `http://${host}:${port}`
-const verificationOrigin = 'https://verify.didit.me'
-const csp = [
-  "default-src 'self'",
-  "script-src 'self'",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https:",
-  "connect-src 'self'",
-  `frame-src ${verificationOrigin}`,
-  "media-src 'self' blob:",
-  "object-src 'none'",
-  "base-uri 'none'",
-  "frame-ancestors 'none'",
-  "form-action 'self'",
-].join('; ')
+import { renderer } from './renderer.mjs'
+import { backendOrigin, navigate, rendererOrigin, trusted, verificationOrigin } from './navigation.mjs'
 
 app.setName('Flenta Desktop')
 app.enableSandbox()
-app.setPath('userData', join(app.getPath('appData'), 'Flenta Desktop Local'))
+app.setPath('userData', join(app.getPath('appData'), app.isPackaged ? 'Flenta Desktop' : 'Flenta Desktop Local'))
 
 let mainWindow
 
-function backendOrigin() {
-  const url = URL.parse(process.env.FLENTA_DESKTOP_API ?? 'http://127.0.0.1:5080')
-  if (!url || url.protocol !== 'http:' || url.hostname !== host ||
-      url.username || url.password || url.pathname !== '/' || url.search || url.hash ||
-      url.origin === rendererOrigin) {
-    throw new Error('FLENTA_DESKTOP_API must be a loopback origin, for example http://127.0.0.1:5080.')
-  }
-  return url.origin
+function syncHistory(contents) {
+  if (!contents || contents.isDestroyed() || !trusted(contents.getURL())) return
+  const history = contents.navigationHistory
+  contents.send('flenta:history', history.canGoBack(), history.canGoForward())
 }
 
-async function serveRenderer() {
-  const target = backendOrigin()
-  await build({
-    root,
-    envDir: false,
-    define: { 'import.meta.env.VITE_API_BASE_URL': JSON.stringify('/') },
-    build: { outDir, emptyOutDir: true },
-  })
-  await preview({
-    root,
-    configFile: false,
-    envDir: false,
-    build: { outDir },
-    preview: {
-      host,
-      port,
-      strictPort: true,
-      cors: false,
-      headers: { 'Content-Security-Policy': csp },
-      proxy: { '^/api(?:/|$)': { target, changeOrigin: true } },
-    },
-  })
-}
+ipcMain.handle('flenta:navigate', (event, ...args) =>
+  args.length === 1 && navigate(mainWindow?.webContents, event, args[0]))
+ipcMain.on('flenta:history-request', event => {
+  if (event.sender === mainWindow?.webContents && event.senderFrame === event.sender.mainFrame) syncHistory(event.sender)
+})
 
 function createWindow() {
   const window = new BrowserWindow({
@@ -74,6 +32,8 @@ function createWindow() {
     autoHideMenuBar: true,
     show: false,
     webPreferences: {
+      preload: join(import.meta.dirname, 'preload.cjs'),
+      devTools: !app.isPackaged,
       contextIsolation: true,
       sandbox: true,
       nodeIntegration: false,
@@ -87,7 +47,7 @@ function createWindow() {
   webContents.session.setPermissionRequestHandler((_contents, _permission, respond) => respond(false))
 
   function restrictNavigation(event) {
-    if (event.isMainFrame && URL.parse(event.url)?.origin !== rendererOrigin) {
+    if (event.isMainFrame && !trusted(event.url)) {
       event.preventDefault()
     }
   }
@@ -96,13 +56,15 @@ function createWindow() {
   webContents.on('will-redirect', restrictNavigation)
   webContents.setWindowOpenHandler(({ url }) => {
     const destination = URL.parse(url)
-    if (destination?.origin === verificationOrigin && !destination.username && !destination.password) {
+    if (destination && trusted(url, verificationOrigin)) {
       void shell.openExternal(destination.href).catch(() => {
         dialog.showErrorBox('Flenta Desktop', 'Could not open Didit in the browser. Use the verification QR code.')
       })
     }
     return { action: 'deny' }
   })
+  webContents.on('did-navigate-in-page', () => syncHistory(webContents))
+  webContents.on('did-finish-load', () => syncHistory(webContents))
   window.once('ready-to-show', () => window.show())
   window.on('closed', () => { mainWindow = undefined })
   return window.loadURL(rendererOrigin)
@@ -113,8 +75,13 @@ if (app.requestSingleInstanceLock()) {
     if (mainWindow?.isMinimized()) mainWindow.restore()
     mainWindow?.focus()
   })
-  app.on('window-all-closed', () => app.quit())
-  app.whenReady().then(serveRenderer).then(createWindow).catch(error => {
+  app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit() })
+  app.whenReady().then(() => {
+    session.defaultSession.protocol.handle('http', renderer(
+      join(app.getAppPath(), 'dist-electron'), backendOrigin(process.env.FLENTA_DESKTOP_API)))
+    app.on('activate', () => { if (!mainWindow) void createWindow() })
+    return createWindow()
+  }).catch(error => {
     dialog.showErrorBox('Flenta Desktop failed to start', error.message)
     app.exit(1)
   })

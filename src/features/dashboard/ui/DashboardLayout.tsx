@@ -14,7 +14,7 @@ export function DashboardLayout({ model: m, children }: { model: DashboardModel;
   return <WorkspaceLayout section="home">
     <div className={styles.home}>
       <h1 className={styles.srOnly}>{m.text('Your Flenta dashboard', 'Твій банк Flenta')}</h1>
-      {!m.action && <Feedback model={m}/>}
+      <Feedback model={m}/>
       {children}
     </div>
   </WorkspaceLayout>

@@ -34,7 +34,7 @@ function CardActivity({ model: m, card }: { model: DashboardModel; card: Card })
   const t = m.text
   const rows = m.transactions.filter(row => row.sourceAccountId === card.accountId || row.destinationAccountId === card.accountId).slice(0, 4)
   return <section className={styles.activity}>
-    <div className={styles.activityHead}><h2 className={styles.panelTitle}>{t('Recent card activity', 'Остання активність')}</h2><Link className={styles.viewAll} to="/#recent-transactions">{t('View all', 'Усі операції')}</Link></div>
+    <div className={styles.activityHead}><h2 className={styles.panelTitle}>{t('Recent card activity', 'Остання активність')}</h2><Link className={styles.viewAll} to="/transactions">{t('View all', 'Усі операції')}</Link></div>
     {rows.length ? <div role="table" aria-label={t('Recent card activity', 'Остання активність')}>
       <div role="row" className={`${styles.activityGrid} ${styles.activityHeader}`}><span role="columnheader">{t('Operation', 'Операція')}</span><span role="columnheader">{t('Date', 'Дата')}</span><span role="columnheader">{t('Amount', 'Сума')}</span></div>
       {rows.map(row => {
@@ -67,7 +67,7 @@ function CardControls({ model: m, card, onClose, onPurchase }: { model: Dashboar
       <button type="submit" className={ui.button}>{t('Save limit', 'Зберегти ліміт')}</button></fieldset>
     </form>
     <div className={styles.controlActions}>
-      <button type="button" className={ui.button} disabled={m.disabled || card.status !== 'Active'} onClick={onPurchase}>{t('Test purchase', 'Тестова покупка')}</button>
+      <button type="button" className={ui.button} disabled={m.disabled || card.adminFrozen || card.status !== 'Active'} onClick={onPurchase}>{t('Test purchase', 'Тестова покупка')}</button>
       <button type="button" className={ui.buttonDanger} disabled={m.disabled || card.status === 'Closed'} onClick={onClose}>{t('Close card', 'Закрити картку')}</button>
     </div>
   </section>
@@ -119,7 +119,7 @@ export function CardsPage() {
             <dt>{t('Cardholder', 'Власник')}</dt><dd>{legalName || '—'}</dd>
           </dl>
           <div className={styles.cardActions}>
-            <button type="button" className={ui.button} disabled={m.disabled || card.status !== 'Active'} onClick={() => open('details')}>{t('Show card details', 'Показати реквізити')}</button>
+            <button type="button" className={ui.button} disabled={m.disabled || card.adminFrozen || card.status !== 'Active'} onClick={() => open('details')}>{t('Show card details', 'Показати реквізити')}</button>
             <button type="button" className={ui.button} disabled={m.disabled || card.adminFrozen || card.status === 'Closed'} onClick={() => void m.run(() => m.bank.changeCard(card.id, card.status === 'Blocked' ? 'unblock' : 'block'),
               card.status === 'Blocked' ? t('Card unfrozen.', 'Картку розморожено.') : t('Card frozen.', 'Картку заморожено.'))}>
               {card.status === 'Blocked' ? t('Unfreeze card', 'Розморозити картку') : t('Freeze card', 'Заморозити картку')}

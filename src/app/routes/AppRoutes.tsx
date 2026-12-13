@@ -1,3 +1,4 @@
+import { useWorkspaceText } from '../../features/workspace/model/useWorkspaceText'
 import { lazy, Suspense, useState, type ReactNode } from 'react'
 import { Navigate } from 'react-router-dom'
 import { usePathname } from './navigation.js'
@@ -10,11 +11,14 @@ import { ConfirmEmailPage } from '../../features/auth/pages/ConfirmEmailPage.jsx
 import { ForgotPasswordPage } from '../../features/auth/pages/ForgotPasswordPage.jsx'
 import { ResetPasswordPage } from '../../features/auth/pages/ResetPasswordPage.jsx'
 import { ChangePasswordPage } from '../../features/auth/pages/ChangePasswordPage.jsx'
-import { DashboardPage } from '../../features/dashboard/ui/DashboardPage'
+import { DashboardPage, TransactionsPage } from '../../features/dashboard/ui/DashboardPage'
+import { TopUpPage } from '../../features/dashboard/ui/TopUpPage'
+import { StatementPage } from '../../features/dashboard/ui/StatementPage'
 import { CardsPage } from '../../features/cards/ui/CardsPage'
 import { TransfersPage } from '../../features/transfers/ui/TransfersPage'
 import { CurrencyExchangePage } from '../../features/currency/ui/CurrencyExchangePage'
 import { SupportPage } from '../../features/support/ui/SupportPage'
+import { SessionsPage } from '../../features/settings/ui/SessionsPage'
 import { SettingsPage } from '../../features/settings/ui/SettingsPage'
 import { KycProvider } from '../../features/kyc/components/KycProvider.jsx'
 import { useKyc } from '../../features/kyc/components/kycContext'
@@ -26,14 +30,16 @@ import { MfaPage } from '../../features/auth/ui/MfaPage'
 const AdminRoutes = lazy(() => import('../../features/admin/ui/AdminRoutes').then(module => ({ default: module.AdminRoutes })))
 
 export function AppRoutes() {
+  const { text: t } = useWorkspaceText()
   const path = usePathname()
   const { user } = useAuth()
   if (user?.mfaEnabled && !user.mfaVerified) return <MfaPage key={user.id}/>
-  if (path === '/admin' || path.startsWith('/admin/')) return <Suspense fallback={<p role="status">Loading…</p>}><AdminRoutes /></Suspense>
+  if (path === '/admin' || path.startsWith('/admin/')) return <Suspense fallback={<p role="status">{t('Loading…', 'Завантаження…')}</p>}><AdminRoutes /></Suspense>
   return <KycProvider><ApplicationRoutes /></KycProvider>
 }
 
 function ApplicationRoutes() {
+  const { text: t } = useWorkspaceText()
   const path = usePathname()
   const { user, logout } = useAuth()
   const { status } = useKyc()
@@ -46,6 +52,7 @@ function ApplicationRoutes() {
     '/transfers': <ProtectedRoute><TransfersPage key={user?.id} /></ProtectedRoute>,
     '/exchange': <ProtectedRoute><CurrencyExchangePage key={user?.id} /></ProtectedRoute>,
     '/support': <SupportPage />,
+    '/settings/sessions': <ProtectedRoute><SessionsPage key={user?.id} /></ProtectedRoute>,
     '/settings': <ProtectedRoute><SettingsPage key={user?.id} /></ProtectedRoute>,
     '/auth/sign-in': <SignInPage />,
     '/auth/sign-up': <SignUpPage />,
@@ -58,6 +65,9 @@ function ApplicationRoutes() {
     '/savings': <ProtectedRoute><SavingsPage key={user?.id}/></ProtectedRoute>,
     '/notifications': <ProtectedRoute><NotificationsPage key={user?.id}/></ProtectedRoute>,
     '/payments': <ProtectedRoute><PaymentsPage key={user?.id}/></ProtectedRoute>,
+    '/top-up': <ProtectedRoute><TopUpPage key={user?.id}/></ProtectedRoute>,
+    '/statement': <ProtectedRoute><StatementPage key={user?.id}/></ProtectedRoute>,
+    '/transactions': <ProtectedRoute><TransactionsPage key={user?.id}/></ProtectedRoute>,
     '/kyc': <ProtectedRoute><KycPage /></ProtectedRoute>,
   }
 
@@ -65,21 +75,21 @@ function ApplicationRoutes() {
   const content = user && !verified && !recovery ? <KycPage key={user.id} /> : routes[path]
 
   return <>
-    <header><nav aria-label="Основна навігація">
-      <Link to="/">Home</Link>{' | '}
-      <Link to="/test">Tests</Link>{' | '}
-      <Link to="/" aria-current={path === '/' ? 'page' : undefined}>Мій банк</Link>{' | '}
-      {user ? <Link to="/settings" aria-current={path === '/settings' ? 'page' : undefined}>Профіль</Link> : <>
-        <Link to="/auth/sign-in" aria-current={path === '/auth/sign-in' ? 'page' : undefined}>Вхід</Link>{' | '}
-        <Link to="/auth/sign-up" aria-current={path === '/auth/sign-up' ? 'page' : undefined}>Реєстрація</Link></>}
-      {user && !verified && <>{' | '}<Link to="/kyc">Підтвердження особи</Link></>}
-      {user && verified && <>{' | '}<Link to="/exchange" aria-current={path === '/exchange' ? 'page' : undefined}>Обмін валют</Link></>}
+    <header><nav aria-label={t("Main navigation", "Основна навігація")}>
+      <Link to="/">{t('Home', 'Головна')}</Link>{' | '}
+      <Link to="/test">{t('Tests', 'Тести')}</Link>{' | '}
+      <Link to="/" aria-current={path === '/' ? 'page' : undefined}>{t('My bank', 'Мій банк')}</Link>{' | '}
+      {user ? <Link to="/settings" aria-current={path === '/settings' ? 'page' : undefined}>{t("Profile", "Профіль")}</Link> : <>
+        <Link to="/auth/sign-in" aria-current={path === '/auth/sign-in' ? 'page' : undefined}>{t('Log in', 'Вхід')}</Link>{' | '}
+        <Link to="/auth/sign-up" aria-current={path === '/auth/sign-up' ? 'page' : undefined}>{t("Create account", "Реєстрація")}</Link></>}
+      {user && !verified && <>{' | '}<Link to="/kyc">{t("Identity verification", "Підтвердження особи")}</Link></>}
+      {user && verified && <>{' | '}<Link to="/exchange" aria-current={path === '/exchange' ? 'page' : undefined}>{t("Currency exchange", "Обмін валют")}</Link></>}
       {user && <>{' | '}<span>{user.displayName}</span>{' '}<button type="button" onClick={async () => {
         setLogoutError('')
-        try { await logout() } catch { setLogoutError('Локальну сесію завершено, але сервер не підтвердив вихід.') }
-      }}>Вийти</button></>}
+        try { await logout() } catch { setLogoutError(t("You signed out locally. The server did not confirm sign-out.", "Локальну сесію завершено, але сервер не підтвердив вихід.")) }
+      }}>{t("Sign out", "Вийти")}</button></>}
     </nav></header>
     {logoutError && <p role="alert">{logoutError}</p>}
-    <main key={path}>{content || <section><h1>Сторінку не знайдено</h1><Link to="/">На головну</Link></section>}</main>
+    <main key={path}>{content || <section><h1>{t("Page not found", "Сторінку не знайдено")}</h1><Link to="/">{t("Go home", "На головну")}</Link></section>}</main>
   </>
 }

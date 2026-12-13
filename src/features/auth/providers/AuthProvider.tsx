@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, useMemo, useRef, type ReactNode } from 'react';
 
+import { useOperationConfirmation } from '../ui/OperationConfirmation'
 import { AuthContext } from './authContext';
 
 import { authApi } from '../api/authApi';
@@ -81,8 +82,10 @@ function AuthProvider({ children }: AuthProviderProps)
 
 	const { msUntilExpiry } = useTokenExpiry(expiresAt);
 
+	const { confirm, cancel, dialog } = useOperationConfirmation();
 	const session = useRef<AuthSession | null>(null);
 	const version = useRef<number>(0);
+	const restoring = useRef<Promise<AuthSession> | null>(null);
 
 
 
@@ -94,11 +97,11 @@ function AuthProvider({ children }: AuthProviderProps)
 			session.current = value;
 
 			setUser(value?.user ?? null);
-			if (ownerChanged) { setKycEpoch((epoch) => epoch + 1); }
+			if (ownerChanged) { cancel(); setKycEpoch((epoch) => epoch + 1); }
 			setExpiresAt(resolveExpiresAt(value));
 			persist(value);
 		},
-		[]
+		[cancel]
 	);
 
 	const refreshCurrentSession = useMemo(() => createSessionRefresh({
@@ -121,12 +124,23 @@ function AuthProvider({ children }: AuthProviderProps)
 			{
 				try
 				{
-					const result = await apiRequest<Type>(path, requestOptions);
+					const result = await apiRequest<Type>(path, requestOptions).catch(error => {
+						if (!(error instanceof ApiError) || !error.challenge || currentVersion !== version.current) throw error
+						const challenge = error.challenge
+						return confirm<Type>(challenge, code => {
+							if (currentVersion !== version.current) throw new Error('Session was closed!')
+							return apiRequest<Type>(path, { ...requestOptions, otp: { id: challenge.id, code } })
+						})
+					});
 					if (currentVersion !== version.current) { throw new Error('Session was closed!'); }
 					return result;
 				}
 				catch (error)
 				{
+					if (currentVersion === version.current && error instanceof ApiError && error.code === 'auth.blocked') {
+						version.current += 1
+						acceptSession(null)
+					}
 					if (currentVersion === version.current && !path.startsWith('/api/kyc')
 						&& error instanceof ApiError && error.code?.startsWith('kyc.'))
 						setKycEpoch((epoch) => epoch + 1);
@@ -144,7 +158,7 @@ function AuthProvider({ children }: AuthProviderProps)
 				return send({ ...options, token: refreshedSession.accessToken });
 			}
 		},
-		[refreshCurrentSession]
+		[refreshCurrentSession, confirm, acceptSession]
 	)
 
     const verifyMfa = useCallback(async (factorId: string, code: string) => {
@@ -170,10 +184,10 @@ function AuthProvider({ children }: AuthProviderProps)
 	);
 	const register = useCallback
 	(
-		async (email: string, password: string, displayName: string): Promise<AuthRegisterResult> =>
+		async (email: string, password: string, displayName: string, contactPhone?: string): Promise<AuthRegisterResult> =>
 		{
 			const codeChallenge = await startPkce();
-			const result = await (authApi.register({email, password, displayName, codeChallenge}) as Promise<AuthRegisterResult>);
+			const result = await (authApi.register({email, password, displayName, codeChallenge, contactPhone}) as Promise<AuthRegisterResult>);
 
 			if (result.session)
 			{
@@ -259,10 +273,11 @@ function AuthProvider({ children }: AuthProviderProps)
 				{
 					try
 					{
-						const valie = await (authApi.refresh(refreshToken) as Promise<AuthSession>);
+						restoring.current ??= authApi.refresh(refreshToken) as Promise<AuthSession>;
+						const restored = await restoring.current;
 
 						if (!active || restoringVersion !== version.current) { return; }
-						acceptSession(valie);
+						acceptSession(restored);
 					}
 					catch (error)
 					{
@@ -271,7 +286,7 @@ function AuthProvider({ children }: AuthProviderProps)
 					}
 					finally
 					{
-						if (active) { setIsRestoringSession(false); }
+						if (active) { restoring.current = null; setIsRestoringSession(false); }
 					}
 				}
 			)();
@@ -322,6 +337,7 @@ function AuthProvider({ children }: AuthProviderProps)
 	return (
 		<AuthContext.Provider value={value}>
 			{children}
+			{dialog}
 			<IdleTimeoutModal isOpen={idle.isModalOpen} secondsLeft={idle.secondsLeft} onStay={idle.stayHere} onLogout={idle.logoutNow}/>
 		</AuthContext.Provider>
 	);

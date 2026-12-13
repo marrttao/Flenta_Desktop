@@ -1,6 +1,7 @@
 import { BrowserRouter, Link, Route, Routes, Navigate } from 'react-router-dom'
 import { useLocation } from 'react-router-dom'
 
+import { useDesktopShortcuts } from './features/workspace/ui/DesktopHistory'
 import { AppProviders } from './context/AppProviders'
 import { AppRoutes } from './app/routes/AppRoutes'
 
@@ -35,6 +36,7 @@ function NotFoundPage()
 
 function App()
 {
+	useDesktopShortcuts()
 	return (
 		<AppProviders>
 			<BrowserRouter>
@@ -58,14 +60,19 @@ function App()
                     <Route path="/savings" element={<AppRoutes/>}/>
                     <Route path="/notifications" element={<AppRoutes/>}/>
                     <Route path="/payments" element={<AppRoutes/>}/>
+                    <Route path="/top-up" element={<AppRoutes/>}/>
+                    <Route path="/statement" element={<AppRoutes/>}/>
+                    <Route path="/transactions" element={<AppRoutes/>}/>
 					<Route path="/support" element={<AppRoutes/>}/>
 					<Route path="/settings" element={<AppRoutes/>}/>
+					<Route path="/settings/sessions" element={<AppRoutes/>}/>
 					<Route path="/admin" element={<AppRoutes/>}/>
 					<Route path="/admin/clients" element={<AppRoutes/>}/>
                     <Route path="/admin/clients/:id" element={<AppRoutes/>}/>
                     <Route path="/admin/kyc" element={<AppRoutes/>}/>
                     <Route path="/admin/transactions" element={<AppRoutes/>}/>
                     <Route path="/admin/support" element={<AppRoutes/>}/>
+                    <Route path="/admin/settings" element={<AppRoutes/>}/>
                     <Route path="/admin/notifications" element={<AppRoutes/>}/>
 
 

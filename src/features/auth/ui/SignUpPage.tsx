@@ -21,7 +21,7 @@ export function SignUpPage() {
       const displayName = `${firstName} ${lastName}`.replace(/\s+/g, ' ')
       if (displayName.length > 100) throw new Error(copy.nameTooLong)
       const result = await register(String(data.get('email') ?? '').trim(),
-        String(data.get('password') ?? ''), displayName)
+        String(data.get('password') ?? ''), displayName, String(data.get('phone') ?? '').trim() || undefined)
       navigate(result.requiresEmailConfirmation ? '/auth/confirm-email' : '/kyc')
     }}>
       <div className={styles.fields}>
@@ -34,6 +34,11 @@ export function SignUpPage() {
           <span>{copy.lastName}</span>
           <input id="auth-last-name" name="lastName" type="text" autoComplete="family-name"
             maxLength={100} required />
+        </label>
+        <label className={styles.field} htmlFor="auth-phone">
+          <span>{language === 'uk' ? 'Номер телефону' : 'Phone number'}</span>
+          <input id="auth-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel"
+            pattern="\+[1-9][0-9]{7,14}" placeholder="+380…" maxLength={16} />
         </label>
         <label className={styles.field} htmlFor="auth-email">
           <span>{copy.email}</span>

@@ -49,8 +49,8 @@ export function SupportRequests({ staff = false }: { staff?: boolean }) {
   return <>
     {!staff && <section className={styles.contact}><h2 className={styles.panelTitle}>{t('Let’s talk', 'Поговорімо')}</h2>
       <p className={styles.subtitle}>{t('Leave a message and our team will reply here.', 'Залиш повідомлення — команда відповість тут.')}</p>
-      <button className={ui.buttonPrimary} onClick={() => { setError(''); setCreating('Message') }}>{t('Contact support', 'Написати підтримці')}</button>
-      <button className={ui.button} onClick={() => { setError(''); setCreating('Callback') }}>{t('Request a call', 'Замовити дзвінок')}</button>
+      <button type="button" className={`${ui.button} ${styles.contactButton}`} onClick={() => { setError(''); setCreating('Message') }}>{t('Contact support', 'Написати підтримці')}</button>
+      <button type="button" className={`${ui.button} ${styles.contactButton}`} onClick={() => { setError(''); setCreating('Callback') }}>{t('Request a call', 'Замовити дзвінок')}</button>
     </section>}
     <section className={styles.requests}><h2 className={styles.panelTitle}>{staff ? t('Support inbox', 'Звернення клієнтів') : t('Your requests', 'Твої звернення')}</h2>
       {state.status === 'error' ? <><Feedback error={state.error}/><button className={ui.button} onClick={reload}>{t('Retry', 'Повторити')}</button></> : state.status === 'loading' ? <p role="status">{t('Loading…', 'Завантаження…')}</p> : state.data.length ? <div className={styles.requestList}>{state.data.map(row => <button key={row.id} onClick={() => setSelected(row.id)}>

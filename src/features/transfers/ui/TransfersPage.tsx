@@ -29,7 +29,7 @@ function safeAmount(value: string) {
 export function TransfersPage() {
   const m = useDashboard()
   const t = m.text
-  const [draftState, setDraft] = useState<TransferDraft>({ mode: 'iban', source: '', destination: '', amount: '', memo: '' })
+  const [draftState, setDraft] = useState<TransferDraft>({ mode: 'card', source: '', destination: '', amount: '', memo: '' })
   const [review, setReview] = useState<ReviewedTransfer | null>(null)
   const [recipientsOpen, setRecipientsOpen] = useState(false)
   const [confirming, setConfirming] = useState(false)

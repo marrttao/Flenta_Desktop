@@ -4,6 +4,8 @@ interface AuthUser
 	displayName: string;
 	email?: string;
 	emailConfirmed?: boolean;
+	phone?: string | null;
+	phoneConfirmed?: boolean;
 	isAdmin?: boolean;
     mfaEnabled?: boolean;
     mfaVerified?: boolean;
@@ -48,7 +50,7 @@ interface AuthContextValue
 	
 	verifyMfa: (factorId: string, code: string) => Promise<void>;
     login: (email: string, password: string) => Promise<void>;
-	register: (email: string, password: string, displayName: string) => Promise<AuthRegisterResult>;
+	register: (email: string, password: string, displayName: string, contactPhone?: string) => Promise<AuthRegisterResult>;
 
 	recover: (email: string) => Promise<void>;
 	exchangeCode: (code: string) => Promise<void>;

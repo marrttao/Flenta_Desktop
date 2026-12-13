@@ -3,11 +3,6 @@ import type { AuthUser } from '../../auth/types'
 import { LANGUAGES, isSupportedLanguage } from '../../localization'
 import type { WorkspaceText } from '../../workspace/model/useWorkspaceText'
 import { flentaId, initialsOf } from '../../workspace/ui/WorkspaceLayout'
-import { useState } from 'react'
-import { useAuth } from '../../auth/providers/authContext'
-import { Dialog } from '../../workspace/ui/Dialog'
-import { Feedback } from '../../workspace/ui/WorkspaceControls'
-import { bankingError } from '../../banking/utils/banking.js'
 import { Icon } from '../../workspace/ui/Icon'
 import styles from './Settings.module.css'
 import type { ReactNode } from 'react'
@@ -85,17 +80,12 @@ export function PreferencesPanel({ text: { text: t, language, setLanguage } }: {
 }
 
 function describeDevice(agent: string, t: WorkspaceText['text']) {
-  const browser = /Edg\//.test(agent) ? 'Edge' : /OPR\//.test(agent) ? 'Opera' : /Firefox\//.test(agent) ? 'Firefox' : /Chrome\//.test(agent) ? 'Chrome' : /Safari\//.test(agent) ? 'Safari' : t('Browser', 'Браузер')
+  const browser = /Electron\//.test(agent) ? 'Flenta Desktop' : /Edg\//.test(agent) ? 'Edge' : /OPR\//.test(agent) ? 'Opera' : /Firefox\//.test(agent) ? 'Firefox' : /Chrome\//.test(agent) ? 'Chrome' : /Safari\//.test(agent) ? 'Safari' : t('Browser', 'Браузер')
   const system = /Windows/.test(agent) ? 'Windows' : /Mac OS X/.test(agent) ? 'macOS' : /Android/.test(agent) ? 'Android' : /iPhone|iPad/.test(agent) ? 'iOS' : /Linux/.test(agent) ? 'Linux' : ''
   return system ? `${browser} ${t('on', 'на')} ${system}` : browser
 }
 
 export function DevicesPanel({ text: { text: t }, signingOut, onSignOut }: { text: WorkspaceText; signingOut: boolean; onSignOut: () => void }) {
-  const { request } = useAuth()
-  const [confirm,setConfirm] = useState(false)
-  const [busy,setBusy] = useState(false)
-  const [error,setError] = useState('')
-  const [notice,setNotice] = useState('')
   return <section className={styles.devices}>
     <h2 className={styles.title20}>{t('Devices and sessions', 'Пристрої та сесії')}</h2>
     <div className={styles.session}>
@@ -103,11 +93,7 @@ export function DevicesPanel({ text: { text: t }, signingOut, onSignOut }: { tex
       <span><strong>{describeDevice(navigator.userAgent, t)}</strong><small>{t('Current session', 'Поточна сесія')}</small></span>
     </div>
     <p className={styles.active}>●  {t('Active now', 'Активна зараз')}</p>
-    <Feedback error={error} notice={notice}/><button type="button" className={styles.wideButton} disabled={busy} onClick={()=>setConfirm(true)}>{t('Manage devices', 'Керувати пристроями')}</button>
-    {confirm && <Dialog title={t('Sign out other sessions?','Вийти з інших сесій?')} onClose={()=>{if(!busy)setConfirm(false)}}>
-      <Feedback error={error}/><p>{t('Other refresh sessions will be revoked. Their existing access tokens may remain valid until expiry. This session stays active.','Інші сесії оновлення буде відкликано. Їхні поточні токени доступу можуть діяти до завершення строку. Ця сесія залишиться активною.')}</p>
-      <button disabled={busy} onClick={async()=>{setBusy(true);setError('');try{await request('/api/auth/sessions/sign-out-others',{method:'POST'});setConfirm(false);setNotice(t('Other sessions signed out.','Інші сесії завершено.'))}catch(e){setError(bankingError(e))}finally{setBusy(false)}}}>{t('Sign out other sessions','Завершити інші сесії')}</button>
-    </Dialog>}
+    <Link className={styles.wideButton} to="/settings/sessions">{t('Manage devices', 'Керувати пристроями')}</Link>
     <button type="button" className={`${styles.wideButton} ${styles.signOut}`} disabled={signingOut} onClick={onSignOut}>{t('Sign out', 'Вийти')}</button>
   </section>
 }

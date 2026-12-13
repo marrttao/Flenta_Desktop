@@ -5,7 +5,7 @@
 .lower { display: grid; grid-template-columns: minmax(0, 720fr) minmax(0, 392fr); gap: 24px; margin-top: 24px; align-items: start; }
 
 /* Card face 544×274 */
-.bankCard { display: flex; flex-direction: column; height: 274px; padding: 24px 28px 0; border-radius: 16px; background: #332c54; color: #f4f2fa; }
+.bankCard { display: flex; flex-direction: column; height: 274px; padding: 24px 28px 0; border-radius: 16px; background: var(--brand-gradient); color: var(--text); }
 .bankCardTop { display: flex; justify-content: space-between; align-items: flex-start; height: 38px; }
 .bankCardTop strong { font-size: 28px; font-weight: 600; line-height: 38px; }
 .bankCardTop span { margin: 6px 21px 0 0; font-size: 14px; line-height: 19px; }
@@ -24,7 +24,7 @@
 .chipActive { background: #b8f0d5; }
 .chipFrozen { background: #f2e6b8; }
 .chipClosed { background: #f4c8cd; }
-.details { display: grid; grid-template-columns: 264px minmax(0, 1fr); row-gap: 17px; margin: 19px 0 0; padding-top: 22px; border-top: 1px solid #3d3b4d; font-size: 13px; line-height: 18px; }
+.details { display: grid; grid-template-columns: minmax(0, 264fr) minmax(0, 256fr); row-gap: 17px; margin: 19px 0 0; padding-top: 22px; border-top: 1px solid #3d3b4d; font-size: 13px; line-height: 18px; }
 .details dt { color: #b9b5c9; }
 .details dd { margin: 0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
 .cardActions { display: grid; grid-template-columns: minmax(0, 230fr) minmax(0, 266fr); gap: 24px; margin-top: 17px; }
@@ -35,9 +35,9 @@
 .activityHead { display: flex; align-items: baseline; justify-content: space-between; }
 .activity h2.panelTitle, .controls h2.panelTitle { font-size: 20px; font-weight: 600; line-height: 27px; }
 .viewAll { margin-right: 23px; color: #a99aff !important; font-size: 12px; font-weight: 600; }
-.activityGrid { display: grid; grid-template-columns: 332px 212px minmax(0, 1fr); }
+.activityGrid { display: grid; grid-template-columns: minmax(0, 332fr) minmax(0, 212fr) minmax(0, 128fr); column-gap: 8px; }
 .activityHeader { margin-top: 25px; height: 30px; border-bottom: 1px solid #3d3b4d; color: #b9b5c9; font-size: 11px; line-height: 15px; }
-.activityHeader span:last-child { padding-left: 8px; }
+.activityHeader span:last-child { text-align: right; }
 .activityRow { align-items: center; height: 55px; border-bottom: 1px solid #3d3b4d; }
 .activityHeader + .activityRow { height: 63px; padding-top: 8px; }
 .activityRow:last-child { border-bottom: 0; }
@@ -46,7 +46,7 @@
 .merchant strong { display: block; font-size: 13px; font-weight: 600; line-height: 18px; }
 .merchant small { display: block; margin-top: 3px; color: #b9b5c9; font-size: 11px; line-height: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .activityDate { color: #b9b5c9; font-size: 12px; line-height: 16px; }
-.activityAmount { font-size: 13px; font-weight: 500; line-height: 18px; white-space: nowrap; }
+.activityAmount { font-size: 13px; font-weight: 500; line-height: 18px; text-align: right; overflow-wrap: anywhere; }
 
 /* Card controls 392×350 */
 .controls { min-height: 350px; padding: 22px 24px 20px; border-radius: 16px; background: #20202c; }
@@ -65,5 +65,4 @@
 
 @media (max-width: 1100px) {
   .grid, .lower { grid-template-columns: minmax(0, 1fr); }
-  .activityGrid { grid-template-columns: minmax(0, 1fr) 120px 120px; }
 }
