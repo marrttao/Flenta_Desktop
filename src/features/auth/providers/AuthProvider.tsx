@@ -1,10 +1,11 @@
+
 import { useCallback, useEffect, useState, useMemo, useRef, type ReactNode } from 'react';
 
-import { useOperationConfirmation } from '../ui/OperationConfirmation'
+import { useOperationConfirmation } from '../ui/OperationConfirmation';
 import { AuthContext } from './authContext';
 
 import { authApi } from '../api/authApi';
-import { ApiError, apiRequest, type ApiRequestOptions } from '../api/httpClient'
+import { ApiError, apiRequest, type ApiRequestOptions } from '../api/httpClient';
 import { clearVerifier, getVerifier, startPkce } from '../api/pkce';
 
 import { storageService, StorageKeys } from '../../../storage/index';
@@ -26,14 +27,10 @@ import { createSessionRefresh } from '../utils/sessionRefresh.js';
 
 import { IdleTimeoutModal } from '../components/IdleTimeoutModal/IdleTimeoutModal';
 
-
-
 interface AuthProviderProps
 {
 	children: ReactNode;
 }
-
-
 
 function readStatus(error: unknown): number | undefined
 {
@@ -72,7 +69,6 @@ function resolveExpiresAt(value: AuthSession | null): number | null
 	return getTokenExpiryMs(value.accessToken);
 }
 
-
 function AuthProvider({ children }: AuthProviderProps)
 {
 	const [user, setUser] = useState<AuthUser | null>(null);
@@ -86,8 +82,6 @@ function AuthProvider({ children }: AuthProviderProps)
 	const session = useRef<AuthSession | null>(null);
 	const version = useRef<number>(0);
 	const restoring = useRef<Promise<AuthSession> | null>(null);
-
-
 
 	const acceptSession = useCallback
 	(
@@ -125,12 +119,12 @@ function AuthProvider({ children }: AuthProviderProps)
 				try
 				{
 					const result = await apiRequest<Type>(path, requestOptions).catch(error => {
-						if (!(error instanceof ApiError) || !error.challenge || currentVersion !== version.current) throw error
-						const challenge = error.challenge
+						if (!(error instanceof ApiError) || !error.challenge || currentVersion !== version.current) throw error;
+						const challenge = error.challenge;
 						return confirm<Type>(challenge, code => {
-							if (currentVersion !== version.current) throw new Error('Session was closed!')
-							return apiRequest<Type>(path, { ...requestOptions, otp: { id: challenge.id, code } })
-						})
+							if (currentVersion !== version.current) throw new Error('Session was closed!');
+							return apiRequest<Type>(path, { ...requestOptions, otp: { id: challenge.id, code } });
+						});
 					});
 					if (currentVersion !== version.current) { throw new Error('Session was closed!'); }
 					return result;
@@ -138,8 +132,8 @@ function AuthProvider({ children }: AuthProviderProps)
 				catch (error)
 				{
 					if (currentVersion === version.current && error instanceof ApiError && error.code === 'auth.blocked') {
-						version.current += 1
-						acceptSession(null)
+						version.current += 1;
+						acceptSession(null);
 					}
 					if (currentVersion === version.current && !path.startsWith('/api/kyc')
 						&& error instanceof ApiError && error.code?.startsWith('kyc.'))
@@ -159,20 +153,20 @@ function AuthProvider({ children }: AuthProviderProps)
 			}
 		},
 		[refreshCurrentSession, confirm, acceptSession]
-	)
+	);
 
-    const verifyMfa = useCallback(async (factorId: string, code: string) => {
-        const original = session.current
-        const currentVersion = version.current
-        if (!original) throw new Error('Sign in first.')
-        const upgraded = await request<AuthSession>('/api/auth/mfa/verify', { method: 'POST', body: { factorId, code } })
-        if (version.current !== currentVersion || session.current?.user.id !== original.user.id) return
-        if (upgraded.user.id !== original.user.id || !upgraded.user.mfaVerified) throw new Error('Authenticator confirmation failed.')
-        version.current += 1
-        acceptSession(upgraded)
-    }, [request, acceptSession])
+	const verifyMfa = useCallback(async (factorId: string, code: string) => {
+		const original = session.current;
+		const currentVersion = version.current;
+		if (!original) throw new Error('Sign in first.');
+		const upgraded = await request<AuthSession>('/api/auth/mfa/verify', { method: 'POST', body: { factorId, code } });
+		if (version.current !== currentVersion || session.current?.user.id !== original.user.id) return;
+		if (upgraded.user.id !== original.user.id || !upgraded.user.mfaVerified) throw new Error('Authenticator confirmation failed.');
+		version.current += 1;
+		acceptSession(upgraded);
+	}, [request, acceptSession]);
 
-    const login = useCallback
+	const login = useCallback
 	(
 		async (email: string, password: string) =>
 		{
@@ -182,6 +176,7 @@ function AuthProvider({ children }: AuthProviderProps)
 		},
 		[acceptSession]
 	);
+
 	const register = useCallback
 	(
 		async (email: string, password: string, displayName: string, contactPhone?: string): Promise<AuthRegisterResult> =>
@@ -200,6 +195,7 @@ function AuthProvider({ children }: AuthProviderProps)
 		},
 		[acceptSession]
 	);
+
 	const logout = useCallback
 	(
 		async () =>
@@ -222,17 +218,28 @@ function AuthProvider({ children }: AuthProviderProps)
 	(
 		async (email: string) =>
 		{
-			const codeChallenge = await startPkce();
-			await authApi.recover({ email, codeChallenge });
+			await authApi.recover({ email });
 		},
 		[]
 	);
+
+	const verifyRecoveryCode = useCallback
+	(
+		async (email: string, code: string) =>
+		{
+			const value = await (authApi.verifyRecovery({ email, code }) as Promise<AuthSession>);
+			version.current++;
+			acceptSession(value);
+		},
+		[acceptSession]
+	);
+
 	const exchangeCode = useCallback
 	(
 		async (code: string) =>
 		{
 			const value = await (authApi.exchange(code, getVerifier()) as Promise<AuthSession>);
-			
+
 			clearVerifier();
 			version.current++;
 			acceptSession(value);
@@ -248,6 +255,7 @@ function AuthProvider({ children }: AuthProviderProps)
 		},
 		[acceptSession]
 	);
+
 	const refreshSession = useCallback
 	(
 		async () =>
@@ -296,8 +304,6 @@ function AuthProvider({ children }: AuthProviderProps)
 		[acceptSession]
 	);
 
-
-
 	const idle = useIdleTimeout
 	(
 		{
@@ -307,13 +313,14 @@ function AuthProvider({ children }: AuthProviderProps)
 			onLogout: logout
 		}
 	);
+
 	const sessionInfo = useMemo<AuthSessionInfo | null>
 	(
 		() =>
 		{
 			if (!session.current) { return null; }
 
-			const current = session.current
+			const current = session.current;
 
 			return {
 				expiresAt,
@@ -324,15 +331,41 @@ function AuthProvider({ children }: AuthProviderProps)
 		[user, expiresAt, msUntilExpiry]
 	);
 
-
-
 	const value = useMemo<AuthContextValue>
 	(
-		() => ({ user, kycEpoch, isRestoringSession, sessionInfo, request, verifyMfa, login, register, recover, exchangeCode, logout, updateUser, refreshSession }),
-		[user, kycEpoch, isRestoringSession, sessionInfo, request, verifyMfa, login, register, recover, exchangeCode, logout, updateUser, refreshSession]
+		() => ({
+			user,
+			kycEpoch,
+			isRestoringSession,
+			sessionInfo,
+			request,
+			verifyMfa,
+			login,
+			register,
+			recover,
+			verifyRecoveryCode,
+			exchangeCode,
+			logout,
+			updateUser,
+			refreshSession
+		}),
+		[
+			user,
+			kycEpoch,
+			isRestoringSession,
+			sessionInfo,
+			request,
+			verifyMfa,
+			login,
+			register,
+			recover,
+			verifyRecoveryCode,
+			exchangeCode,
+			logout,
+			updateUser,
+			refreshSession
+		]
 	);
-
-
 
 	return (
 		<AuthContext.Provider value={value}>
@@ -342,8 +375,6 @@ function AuthProvider({ children }: AuthProviderProps)
 		</AuthContext.Provider>
 	);
 }
-
-
 
 export type { AuthProviderProps };
 
