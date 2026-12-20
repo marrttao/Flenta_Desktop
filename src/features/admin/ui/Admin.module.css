@@ -3,8 +3,8 @@
 :global(#root):has(.admin) > :global(header),
 :global(#root):has(.admin) > :global(div[style*='position: fixed']) { display: none !important; }
 .admin {
-  --background: #15151e; --surface: #20202c; --line: #34333f; --text: #f4f2fa;
-  --muted: #aaa7ba; --accent: #aa9bfa; --highlight: #332c54;
+  --background: #15151e; --surface: #20202c; --line: #3d3b4d; --text: #f4f2fa;
+  --muted: #b9b5c9; --accent: #a99aff; --highlight: #332c54;
   display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100svh;
   font-family: Manrope, Arial, sans-serif; font-size: 14px; line-height: 1.45;
   background: var(--background); color: var(--text); color-scheme: dark;
@@ -128,29 +128,29 @@
 @media (prefers-reduced-motion: reduce) { .skeleton, .metricSkeleton, .spinner { animation: none; } }
 
 .admin {
-  --brand: #aa9bfa;
+  --brand: #a99aff;
   --surface-raised: var(--highlight);
 }
 .admin[data-theme='light'] {
   color-scheme: light;
-  --background: #f6f6fc;
+  --background: #f7f6fc;
   --surface: #fff;
-  --line: #e5e4ed;
-  --text: #19182d;
-  --muted: #65627b;
-  --accent: #5144df;
-  --brand: #5144df;
-  --highlight: #eeecff;
+  --line: #dcd8e9;
+  --text: #24213a;
+  --muted: #625e75;
+  --accent: #5146e5;
+  --brand: #5146e5;
+  --highlight: #e8e4ff;
   --hover: #e4e0fb;
-  --border: #d4d1e7;
+  --border: #dcd8e9;
   --subtle: #f1f0f8;
   --label: #3b3756;
-  --success: #dcf7ec;
-  --good: #116342;
+  --success: #c1f7da;
+  --good: #176745;
   --pending: #ebe7ff;
   --waiting: #504294;
-  --danger: #ffebef;
-  --error: #a32b49;
+  --danger: #fbd3d9;
+  --error: #a42846;
   --contrast: #fff;
   --session-accent: var(--accent);
   --session-icon: var(--highlight);

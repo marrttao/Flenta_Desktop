@@ -1,0 +1,94 @@
+/*
+ * FLENTA theme tokens (Figma: "FLENTA • Banking flows" variables, modes Dark / Light).
+ * The active mode is set by ThemeProvider through <html data-theme="dark|light">.
+ */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #15151e;
+  --surface: #20202c;
+  --surface-raised: #30275c;
+  --control: #30275c;
+  --line: #3d3b4d;
+  --text: #f4f2fa;
+  --muted: #b9b5c9;
+  --accent: #a99aff;
+  --highlight: #332c54;
+  --on-tint: #e5dfff;
+  --brand: #4f3cfb;
+  --on-brand: #ffffff;
+  --on-action: #201a38;
+  --knob: #f4f2fa;
+  --brand-gradient: linear-gradient(90deg, #5146e5 0%, #4d55b8 50%, #86e3c0 100%);
+
+  --success-fg: #b8f0d5;
+  --warning-fg: #f2e6b8;
+  --danger-fg: #ffd6de;
+  --chip-success-bg: #b8f0d5;
+  --chip-success-fg: #30275c;
+  --chip-warning-bg: #f2e6b8;
+  --chip-warning-fg: #645221;
+  --chip-danger-bg: #f4c8cd;
+  --chip-danger-fg: #67323a;
+  --success-surface: #2c3e3b;
+  --danger-surface: #4a2935;
+  --danger-border: #975b6d;
+  --danger-button: #5a2436;
+  --danger-button-hover: #6d2b41;
+  --notice-surface: #2a2545;
+  --notice-border: #5a4c82;
+  --notice-text: #e3daff;
+
+  --hover: #2a2740;
+  --hover-raised: #3b3170;
+  --search-bg: rgb(51 44 84 / 60%);
+  --avatar-bg: #514571;
+  --scrim: rgb(13 12 24 / 77%);
+  --logo: #f7f6fc;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f7f6fc;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --control: #e8e4ff;
+  --line: #dcd8e9;
+  --text: #24213a;
+  --muted: #625e75;
+  --accent: #5146e5;
+  --highlight: #e8e4ff;
+  --on-tint: #30275c;
+  --brand: #5146e5;
+  --on-brand: #ffffff;
+  --on-action: #ffffff;
+  --knob: #ffffff;
+  --brand-gradient: linear-gradient(90deg, #5146e5 0%, #4d55b8 50%, #86e3c0 100%);
+
+  --success-fg: #176745;
+  --warning-fg: #7a4a0e;
+  --danger-fg: #a42846;
+  --chip-success-bg: #c1f7da;
+  --chip-success-fg: #176745;
+  --chip-warning-bg: #ffe8bb;
+  --chip-warning-fg: #7a4a0e;
+  --chip-danger-bg: #fbd3d9;
+  --chip-danger-fg: #a42846;
+  --success-surface: #c1f7da;
+  --danger-surface: #fbd3d9;
+  --danger-border: #a42846;
+  --danger-button: #fbd3d9;
+  --danger-button-hover: #f6bfc8;
+  --notice-surface: #e8e4ff;
+  --notice-border: #c9c1f5;
+  --notice-text: #30275c;
+
+  --hover: #ece9fb;
+  --hover-raised: #ddd6fb;
+  --search-bg: #ffffff;
+  --avatar-bg: #e8e4ff;
+  --scrim: rgb(36 33 58 / 45%);
+  --logo: #24213a;
+}

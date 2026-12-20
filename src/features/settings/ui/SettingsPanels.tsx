@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import type { AuthUser } from '../../auth/types'
 import { LANGUAGES, isSupportedLanguage } from '../../localization'
+import { useTheme } from '../../theme'
+import type { Theme } from '../../theme/types'
 import type { WorkspaceText } from '../../workspace/model/useWorkspaceText'
 import { flentaId, initialsOf } from '../../workspace/ui/WorkspaceLayout'
 import { Icon } from '../../workspace/ui/Icon'
@@ -66,6 +68,8 @@ export function SecurityPanel({ kyc, text: { text: t }, twoFactor }: { kyc: KycS
 
 export function PreferencesPanel({ text: { text: t, language, setLanguage } }: { text: WorkspaceText }) {
   const current = LANGUAGES.find(item => item.reduction === language)
+  const { theme, setTheme } = useTheme()
+  const themes: [Theme, string][] = [['dark', t('Dark', 'Темна')], ['light', t('Light', 'Світла')], ['system', t('System', 'Системна')]]
   return <section className={styles.preferences}>
     <h2 className={styles.title}>{t('Preferences', 'Уподобання')}</h2>
     <label className={`${styles.prefRow} ${styles.languageRow}`}>
@@ -75,7 +79,13 @@ export function PreferencesPanel({ text: { text: t, language, setLanguage } }: {
         {LANGUAGES.map(item => <option key={item.reduction} value={item.reduction}>{item.nativeName}</option>)}
       </select>
     </label>
-
+    <label className={`${styles.prefRow} ${styles.languageRow}`}>
+      <strong>{t('Interface theme', 'Тема інтерфейсу')}</strong>
+      <span className={styles.prefValue}>{themes.find(([mode]) => mode === theme)?.[1]}<Icon name="arrow" size={18}/></span>
+      <select className={styles.overlaySelect} aria-label={t('Interface theme', 'Тема інтерфейсу')} value={theme} onChange={e => setTheme(e.target.value as Theme)}>
+        {themes.map(([mode, title]) => <option key={mode} value={mode}>{title}</option>)}
+      </select>
+    </label>
   </section>
 }
 

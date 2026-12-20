@@ -2,7 +2,7 @@
 {
 	margin: 0;
 
-	color: #f2ebeb;
+	color: var(--muted);
 
 	font-size: 14px;
 	line-height: 1.5;
@@ -29,29 +29,29 @@
 }
 .button:focus-visible
 {
-	outline: 2px solid #7aa2f7;
+	outline: 2px solid var(--accent);
 	outline-offset: 2px;
 }
 
 .button_secondary
 {
-	background-color: #333333;
-	color: #e5e5e5;
+	background-color: var(--line);
+	color: var(--text);
 
-	border: 1px solid #444444;
+	border: 1px solid var(--line);
 }
 .button_secondary:hover:not(:disabled)
 {
-	background-color: #444444;
-	color: #ffffff;
+	background-color: var(--line);
+	color: var(--text);
 }
 
 .button_primary
 {
-	background-color: #2563eb;
-	color: #ffffff;
+	background-color: var(--brand);
+	color: var(--on-brand);
 }
 .button_primary:hover:not(:disabled)
 {
-	background-color: #1d4ed8;
+	background-color: color-mix(in srgb, var(--brand) 85%, #000);
 }

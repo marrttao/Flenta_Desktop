@@ -15,8 +15,8 @@ body {
     font-size: 16px;
     line-height: 1.5;
 
-    color: #e5e5e5;
-    background-color: #111111;
+    color: var(--text);
+    background-color: var(--bg);
 
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -24,8 +24,8 @@ body {
 
 body {
     min-height: 100vh;
-    background-color: #111111;
-    color: #e5e5e5;
+    background-color: var(--bg);
+    color: var(--text);
 }
 
 h1,
@@ -37,7 +37,7 @@ h6 {
     margin: 0 0 0.5em;
     font-weight: 600;
     line-height: 1.2;
-    color: #ffffff;
+    color: var(--text);
 }
 
 h1 { font-size: 2rem; }
@@ -54,7 +54,7 @@ ul {
 }
 
 a {
-    color: #7aa2f7;
+    color: var(--accent);
     text-decoration: none;
 }
 
@@ -69,9 +69,9 @@ textarea {
     font-family: inherit;
     font-size: inherit;
 
-    color: #e5e5e5;
-    background-color: #222222;
-    border: 1px solid #444444;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 1px solid var(--line);
     border-radius: 6px;
     padding: 6px 12px;
     outline: none;

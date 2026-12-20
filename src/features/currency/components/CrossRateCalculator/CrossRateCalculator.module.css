@@ -3,9 +3,9 @@
 	margin-top: 24px;
 	padding: 16px;
 
-	background: #1e1e1e;
+	background: var(--surface);
 
-	border: 1px solid #444444;
+	border: 1px solid var(--line);
 	border-radius: 8px;
 }
 
@@ -13,7 +13,7 @@
 {
 	margin: 0 0 12px;
 
-	color: #ffffff;
+	color: var(--text);
 	
 	font-size: 16px;
 	font-weight: 600;
@@ -45,9 +45,9 @@
 	padding: 0;
 
 	background: transparent;
-	color: #9ca3af;
+	color: var(--muted);
 
-	border: 1px solid #444444;
+	border: 1px solid var(--line);
 	border-radius: 6px;
 
 	cursor: pointer;
@@ -87,7 +87,7 @@
 
 .swap_button:hover
 {
-	color: #ffffff;
+	color: var(--text);
 	border-color: #666666;
 }
 .swap_button:hover::before
@@ -116,7 +116,7 @@
 	font-size: 18px;
 	font-weight: 700;
 
-	color: #ffffff;
+	color: var(--text);
 }
 
 .hint
@@ -124,7 +124,7 @@
 	margin-top: 8px;
 
 	font-size: 13px;
-	color: #9ca3af;
+	color: var(--muted);
 }
 
 .buy_button
@@ -132,8 +132,8 @@
 	margin-top: 8px;
 	padding: 8px 16px;
 
-	background: #2563eb;
-	color: #ffffff;
+	background: var(--brand);
+	color: var(--on-brand);
 
 	border: none;
 	border-radius: 6px;
@@ -144,7 +144,7 @@
 
 .buy_button:hover:not(:disabled)
 {
-	background: #1d4ed8;
+	background: color-mix(in srgb, var(--brand) 85%, #000);
 }
 .buy_button:disabled
 {

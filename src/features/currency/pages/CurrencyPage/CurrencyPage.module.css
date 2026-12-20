@@ -24,8 +24,8 @@
 {
 	padding: 8px 16px;
 
-	background: #2563eb;
-	color: #ffffff;
+	background: var(--brand);
+	color: var(--on-brand);
 
 	border: none;
 	border-radius: 6px;
@@ -36,7 +36,7 @@
 }
 .retry_button:hover
 {
-	background: #1d4ed8;
+	background: color-mix(in srgb, var(--brand) 85%, #000);
 }
 
 .container
@@ -53,7 +53,7 @@
 {
 	margin-bottom: 24px;
 
-	color: #9ca3af;
+	color: var(--muted);
 	font-size: 13px;
 }
 
@@ -67,7 +67,7 @@
 {
 	text-align: left;
 
-	border-bottom: 1px solid #444444;
+	border-bottom: 1px solid var(--line);
 }
 .rates_table_header_cell
 {
@@ -90,5 +90,5 @@
 	justify-content: space-between;
 	align-items: center;
 
-	border-bottom: 1px solid #333333;
+	border-bottom: 1px solid var(--line);
 }

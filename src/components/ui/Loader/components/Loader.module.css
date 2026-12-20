@@ -7,7 +7,7 @@
 	
 	gap: 12px;
 
-	color: #c6c6c6;
+	color: var(--muted);
 
 	font-size: 14px;
 }

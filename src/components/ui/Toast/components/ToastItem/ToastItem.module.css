@@ -6,10 +6,10 @@
 	align-items: center; 
 	gap: 12px;
 	
-	background: #1e1e1e;
-	color: #e5e5e5;
+	background: var(--surface);
+	color: var(--text);
 	
-	border-left: 4px solid #2563eb;
+	border-left: 4px solid var(--brand);
 	border-radius: 12px;
 	box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
 	
@@ -24,7 +24,7 @@
 
 .toast_success { border-left-color: #16a34a; }
 .toast_error { border-left-color: #dc2626; }
-.toast_info { border-left-color: #2563eb; }
+.toast_info { border-left-color: var(--brand); }
 .toast_warning { border-left-color: #d97706; }
 
 @keyframes slideIn
@@ -47,7 +47,7 @@
 
 .toast_title
 {
-	color: #ffffff;
+	color: var(--text);
 	
 	font-size: 14px;
 	font-weight: 600;
@@ -57,7 +57,7 @@
 {
 	margin-top: 2px;
 
-	color: #9ca3af;
+	color: var(--muted);
 
 	font-size: 13px;
 	word-break: break-word;
@@ -75,7 +75,7 @@
 	position: relative;
 
 	background: transparent;
-	color: #9ca3af;
+	color: var(--muted);
 	
 	border: none;
 	border-radius: 8px;
@@ -96,7 +96,7 @@
 	width: 16px;
 	height: 2px;
 
-	background-color: #9ca3af;
+	background-color: var(--muted);
 
 	border-radius: 1px;
 }
@@ -110,16 +110,16 @@
 }
 .toast_close_button:hover
 {
-	background: #333333;
-	color: #ffffff;
+	background: var(--line);
+	color: var(--text);
 }
 .toast_close_button:hover::before,
 .toast_close_button:hover::after
 {
-	background-color: #ffffff;
+	background-color: var(--text);
 }
 .toast_close_button:focus-visible
 {
-	outline: 2px solid #7aa2f7;
+	outline: 2px solid var(--accent);
 	outline-offset: 2px;
 }

@@ -37,11 +37,11 @@
   min-width: min(100%, 250px);
   justify-content: flex-start;
   background: var(--accent);
-  color: var(--on-chip);
+  color: var(--on-action);
 }
 
 .actions .confirm:hover:not(:disabled) {
-  background: #c0b5ff;
+  background: color-mix(in srgb, var(--accent) 88%, #fff);
 }
 
 .actions .cancel {
