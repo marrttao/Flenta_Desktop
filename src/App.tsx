@@ -54,7 +54,8 @@ function App()
 					<Route path="/banking" element={<AppRoutes/>}/>
 					<Route path="/finance" element={<AppRoutes/>}/>
 					<Route path="/kyc" element={<AppRoutes/>}/>
-					<Route path="/cards" element={<AppRoutes/>}/>
+					<Route path="/cards/*" element={<AppRoutes/>}/>
+					<Route path="/analytics" element={<AppRoutes/>}/>
 					<Route path="/transfers" element={<AppRoutes/>}/>
 					<Route path="/exchange" element={<AppRoutes/>}/>
                     <Route path="/savings" element={<AppRoutes/>}/>
@@ -65,7 +66,7 @@ function App()
                     <Route path="/transactions" element={<AppRoutes/>}/>
 					<Route path="/support" element={<AppRoutes/>}/>
 					<Route path="/settings" element={<AppRoutes/>}/>
-					<Route path="/settings/sessions" element={<AppRoutes/>}/>
+					<Route path="/settings/*" element={<AppRoutes/>}/>
 					<Route path="/admin" element={<AppRoutes/>}/>
 					<Route path="/admin/clients" element={<AppRoutes/>}/>
                     <Route path="/admin/clients/:id" element={<AppRoutes/>}/>

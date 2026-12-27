@@ -2,10 +2,10 @@
 {
 	padding: 6px 10px;
 
-	background: var(--text);
-	color: var(--surface);
+	background: var(--control);
+	color: var(--text);
 
-	border: 1px solid var(--muted);
+	border: 1px solid var(--line);
 	border-radius: 8px;
 
 	font-size: 13px;

@@ -41,6 +41,9 @@
     "vite": "^8.3.0"
   },
   "description": "Flenta desktop banking sandbox",
+  "flenta": {
+    "api": "http://127.0.0.1:5080"
+  },
   "author": "Flenta",
   "build": {
     "appId": "com.flenta.desktop",

@@ -5,7 +5,7 @@
 
 /* Help center search 1136×156 */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 508px); gap: 16px; align-items: start; min-height: 156px; padding: 29px 28px 24px; border-radius: 16px; background: var(--brand-gradient); color: #f4f2fa; }
-.hero h2.heroTitle { font-size: 28px; font-weight: 600; line-height: 38px; }
+.hero h2.heroTitle { color: inherit; font-size: 28px; font-weight: 600; line-height: 38px; }
 .hero p { margin: 13px 0 0; font-size: 14px; line-height: 19px; }
 .heroSearch { display: flex; align-items: center; gap: 14px; height: 56px; margin-top: 21px; padding: 0 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-raised); color: var(--text); }
 .heroSearch input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; color: var(--text); font-size: 13px; }
@@ -20,7 +20,7 @@
 .requests h2.panelTitle { font-size: 20px; font-weight: 600; line-height: 27px; }
 
 /* Frequently asked questions 720×468 */
-.faqPanel { display: flex; flex-direction: column; height: 468px; padding: 22px 24px 0; border-radius: 16px; background: var(--surface); }
+.faqPanel { display: flex; flex-direction: column; min-height: 468px; padding: 22px 24px 0; border-radius: 16px; background: var(--surface); }
 .topics { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
 .topic { width: 132px; height: 44px; padding: 0 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; }
 .topic[aria-pressed='true'] { border-color: transparent; background: var(--highlight); color: var(--accent); }

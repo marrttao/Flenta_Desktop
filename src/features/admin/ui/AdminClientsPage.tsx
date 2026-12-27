@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { useCallback, useEffect, useState } from 'react'
 import { useAuth } from '../../auth/providers/authContext'
 import { useWorkspaceText } from '../../workspace/model/useWorkspaceText'
-import { Icon } from '../../workspace/ui/Icon'
+import { FlowIcon } from '../../workspace/ui/FlowIcon'
 import { adminApi } from '../api/adminApi'
 import { useAdminLoad } from '../model/useAdmin'
 import { AdminBadge, AdminState, SkeletonRows } from './AdminStates'
@@ -55,7 +55,7 @@ export function AdminClientsPage() {
       <form role="search" onSubmit={event => { event.preventDefault(); setEmail(search.trim()); setPage(1) }}>
         <label htmlFor="admin-email-search">{t('Search by email', 'Пошук за email')}</label>
         <div className={styles.searchInput}><input id="admin-email-search" type="search" maxLength={254} value={search} onChange={event => setSearch(event.target.value)}
-          placeholder={t('Enter an email address', 'Введи адресу електронної пошти')}/><Icon name="search" size={18}/></div>
+          placeholder={t('Enter an email address', 'Введи адресу електронної пошти')}/><FlowIcon name="mail"/></div>
       </form></div>
     <div className={styles.tableScroll}><table className={styles.table} aria-busy={loading}>
         <caption className={styles.srOnly}>{t('Clients and verification status', 'Клієнти та статус перевірки')}</caption>
@@ -70,7 +70,7 @@ export function AdminClientsPage() {
               : <AdminState kind="empty" emptyIcon="user" title={t('No clients registered yet', 'Зареєстрованих клієнтів поки немає')}
                 description={t('New clients will appear here after they register in Flenta. Their email and KYC statuses will be shown automatically.', 'Нові клієнти з’являться тут після реєстрації у Flenta. Статуси email і KYC відобразяться автоматично.')}/>}
         </td></tr> : data?.items.map(client => <tr key={client.id}>
-          <td title={client.id}><Link to={'/admin/clients/' + client.id}>{client.displayName} ↗</Link></td><td>{client.email ?? '—'}</td>
+          <td title={client.id}><Link to={'/admin/clients/' + client.id}>{client.displayName}</Link></td><td>{client.email ?? '—'}</td>
           <td><AdminBadge status={client.emailConfirmed ? 'Verified' : 'NotVerified'}/></td><td><AdminBadge status={client.kycStatus === 'Rejected' ? 'VerificationRejected' : client.kycStatus}/></td>
         </tr>)}</tbody>
       </table></div>

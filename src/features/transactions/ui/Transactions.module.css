@@ -1,0 +1,39 @@
+/* Transactions (Figma: app Desktop › Laptop · Transactions, 1440×1024). */
+.columns { display: grid; grid-template-columns: minmax(0, 720fr) minmax(0, 392fr); align-items: start; gap: 24px; }
+.columns h2 { font-size: 21px; font-weight: 600; line-height: 29px; }
+.history { display: flex; flex-direction: column; min-height: 540px; padding: 24px; border-radius: 16px; background: var(--surface); }
+.filters { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 17px; }
+.filters.filters button:first-child { min-width: 174px; }
+.scroll { margin: 28px 21px 0 0; overflow-x: auto; }
+.table { width: 100%; min-width: 520px; border-collapse: collapse; table-layout: fixed; font-size: 12px; }
+.table th { height: 24px; padding: 0 18px; font-size: 10.5px; font-weight: 500; text-align: left; white-space: nowrap; }
+.table td { height: 36px; padding: 0 8px 0 18px; border-top: .75px solid var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.table .date { padding-left: 41px; }
+.status { display: inline-block; padding: 3px 9px; border-radius: 18px; background: var(--highlight); color: var(--status-text); font-size: 9px; font-weight: 500; line-height: 12px; }
+.completed { background: var(--status-success); }
+.pending { background: var(--status-warning); }
+.rejected { background: var(--status-danger); }
+.table .empty { height: 108px; color: var(--muted); text-align: center; }
+.pages { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin: 16px 0 0; }
+.count { margin: auto 0 0; padding-top: 24px; color: var(--muted); font-size: 13px; line-height: 18px; }
+.note { margin: 19px 0 34px; color: var(--muted); font-size: 14px; font-weight: 500; line-height: 19px; }
+
+.tools { display: flex; flex-direction: column; align-items: flex-start; min-height: 560px; padding: 24px 24px 9px; border-radius: 16px; background: var(--surface); }
+.search { display: block; align-self: stretch; margin: 19px -13px 0; color: var(--muted); font-size: 14px; font-weight: 500; line-height: 19px; }
+.search span { display: flex; align-items: center; gap: 10px; height: 52px; margin-top: 8px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--field-surface); color: var(--text); }
+.search input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; color: var(--text); font-size: 16px; }
+.search input::placeholder { color: var(--muted); }
+.search input:focus-visible { outline: none; }
+.search span:focus-within { border-color: var(--accent); }
+.hint { margin: 7px 0 0; color: var(--muted); font-size: 14px; font-weight: 500; line-height: 19px; }
+.columns h3 { margin: 25px 0 6px; font-size: 16px; font-weight: 500; line-height: 22px; }
+.columns .wide { width: 252px; max-width: 100%; }
+.columns .clear { margin-top: 20px; }
+.categories { display: flex; flex-wrap: wrap; gap: 8px; }
+.categories button { min-width: 108px !important; padding: 0 12px !important; }
+.period { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.period input { min-width: 0; height: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--field-surface); color: var(--text); font-size: 13px; }
+.columns .statement { display: flex; align-items: center; width: 250px; max-width: 100%; height: 44px; margin-top: 49px; padding: 0 16px; border-radius: 10px; background: var(--accent); color: var(--on-action); font-size: 13px; font-weight: 600; }
+.columns .currency { margin-top: 24px; color: var(--accent); font-size: 16px; font-weight: 500; line-height: 22px; }
+
+@media (max-width: 1100px) { .columns { grid-template-columns: minmax(0, 1fr); } }

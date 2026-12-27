@@ -7,6 +7,7 @@
 
 .form {
   min-height: clamp(460px, calc(100svh - 384px), 640px);
+  padding: 24px 24px 30px;
   display: flex;
   flex-direction: column;
 }
@@ -14,14 +15,15 @@
 .form h2, .summary h2 {
   font-size: 21px;
   font-weight: 600;
+  line-height: 29px;
 }
 
-.fields {
+.form .fields {
   display: grid;
-  gap: 24px;
+  gap: 23px;
   width: 100%;
   min-width: 0;
-  margin: 24px 0;
+  margin: 29px 0 24px;
   padding: 0;
   border: 0;
 }
@@ -31,6 +33,29 @@
   flex-wrap: wrap;
   gap: 16px;
   margin-top: auto;
+}
+
+.actions > * {
+  padding: 0 16px;
+  border-radius: 10px;
+}
+
+.fields label {
+  gap: 7px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.fields label :is(input, select) {
+  min-height: 52px;
+  border-color: transparent;
+  border-radius: 10px;
+  background-color: var(--highlight);
+  font-size: 15px;
+}
+
+.fields label :is(input, select):focus-visible {
+  border-color: var(--accent);
 }
 
 .actions .confirm {
@@ -47,22 +72,25 @@
 .actions .cancel {
   min-width: 150px;
   justify-content: flex-start;
+  background: var(--highlight);
 }
 
 .summary {
   min-height: 250px;
+  padding: 24px;
 }
 
 .summary p {
-  margin: 16px 0 0;
+  margin: 17px 0 0;
   color: var(--muted);
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 20px;
 }
 
 .summary dl {
   display: grid;
   gap: 4px;
-  margin: 36px 0 0;
+  margin: 40px 0 0;
 }
 
 .summary dt {
@@ -72,6 +100,9 @@
 
 .summary dd {
   margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
   overflow-wrap: anywhere;
 }
 
@@ -79,8 +110,15 @@
   display: flex;
   flex-direction: column;
   max-width: 720px;
-  min-height: 320px;
+  min-height: 420px;
   gap: 20px;
+}
+
+.summary.completion h2 {
+  margin-top: 24px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 44px;
 }
 
 @media (max-width: 900px) {

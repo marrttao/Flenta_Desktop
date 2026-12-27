@@ -11,9 +11,9 @@
 .modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 19px; }
 .mode { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; }
 .mode[aria-pressed='true'] { border-color: transparent; background: var(--highlight); color: var(--accent); }
-.fields { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 0; border: 0; }
+.newTransfer .fields { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 0; border: 0; }
 .first { margin-top: 29px; }
-.available { margin: 10px 0 0 16px; color: var(--muted); font-size: 11px; line-height: 15px; }
+.newTransfer .available { margin: 10px 0 22px 16px; color: var(--muted); font-size: 11px; line-height: 15px; }
 .afterHint { margin-top: 22px; }
 .amountRow { display: grid; grid-template-columns: minmax(0, 420fr) minmax(0, 172fr); gap: 16px; margin-top: 29px; }
 .next { margin-top: 29px; }

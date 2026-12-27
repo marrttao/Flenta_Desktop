@@ -95,7 +95,7 @@ export function CurrencyExchangePage() {
               {m.accounts.map(a => <option key={a.id} value={a.id}>{pickerLabel(a)}</option>)}
             </select></label>}
         </div>
-        <p className={styles.balance}>{source ? m.format(source.balance, source.currency) : '—'}</p>
+        <p className={styles.balance}>{source ? m.money(source.balance, source.currency) : '—'}</p>
         <label className={styles.amountLabel} htmlFor="exchange-amount">{t('Choice of amount', 'Сума обміну')}</label>
         <div className={styles.amountField}>
           <input id="exchange-amount" value={amount} inputMode="decimal" placeholder="0,00" autoComplete="off" disabled={m.disabled || !destination} onChange={e => { setAmount(e.target.value); setQuote(null) }}/>
@@ -111,7 +111,7 @@ export function CurrencyExchangePage() {
               {targets.map(a => <option key={a.id} value={a.id}>{pickerLabel(a)}</option>)}
             </select></label>}
         </div>
-        <p className={styles.balance}>{destination ? m.format(destination.balance, destination.currency) : '—'}</p>
+        <p className={styles.balance}>{destination ? m.money(destination.balance, destination.currency) : '—'}</p>
         <span className={styles.amountLabel}>{t('Choice of amount', 'Сума обміну')}</span>
         <div className={styles.amountField} aria-live="polite">
           <output>{quote ? new Intl.NumberFormat(m.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(quote.receivedAmount) : '—'}</output>

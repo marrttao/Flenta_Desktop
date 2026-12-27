@@ -33,18 +33,20 @@ interface WorkspaceLayoutProps {
   title?: string
   subtitle?: string
   homeBreadcrumb?: boolean
+  back?: { to: string; label: string }
+  crumb?: string
   actions?: ReactNode
   children: ReactNode
 }
 
-export function WorkspaceLayout({ section, title, subtitle, homeBreadcrumb, actions, children }: WorkspaceLayoutProps) {
+export function WorkspaceLayout({ section, title, subtitle, homeBreadcrumb, back, crumb, actions, children }: WorkspaceLayoutProps) {
   const { user } = useAuth()
   const { text: t } = useWorkspaceText()
   const navigate = useNavigate()
   const location = useLocation()
   const historySearch = location.pathname === '/transactions'
   const searchValue = historySearch ? new URLSearchParams(location.search).get('q') || '' : ''
-  const home = section === 'home' && !homeBreadcrumb
+  const home = section === 'home' && !homeBreadcrumb && !back
   const navSection = section === 'savings' ? 'home' : section
 
   function search(event: FormEvent<HTMLFormElement>) {
@@ -61,7 +63,7 @@ export function WorkspaceLayout({ section, title, subtitle, homeBreadcrumb, acti
     <aside className={styles.sidebar}>
       <Link to="/" className={styles.logo} aria-label="Flenta"><LogoMark className={styles.logoMark}/><span className={styles.logoText} aria-hidden="true">flenta</span></Link>
       <nav className={styles.nav} aria-label={t('Main navigation', 'Основна навігація')}>
-        {sections.map(item => <Link key={item.id} to={item.to} className={styles.navItem} aria-current={item.id === navSection ? homeBreadcrumb ? 'location' : 'page' : undefined}>
+        {sections.map(item => <Link key={item.id} to={item.to} className={styles.navItem} aria-current={item.id === navSection ? homeBreadcrumb || back ? 'location' : 'page' : undefined}>
           <Icon name={item.icon} size={24}/>{t(item.en, item.uk)}
         </Link>)}
       </nav>
@@ -88,9 +90,10 @@ export function WorkspaceLayout({ section, title, subtitle, homeBreadcrumb, acti
       <main className={styles.page}>
         <div className={styles.pageInner}>
           {homeBreadcrumb && title && <nav className={styles.breadcrumb} aria-label={t('Breadcrumb', 'Шлях до сторінки')}>
-            {section === 'settings' ? <Link to="/settings">{t('Settings', 'Налаштування')}</Link> : <Link to="/">{t('Home', 'Головна')}</Link>}<span aria-hidden="true">/</span><span aria-current="page">{title}</span>
+            {section === 'settings' ? <Link to="/settings">{t('Settings', 'Налаштування')}</Link> : <Link to="/">{t('Home', 'Головна')}</Link>}<span aria-hidden="true">/</span><span aria-current="page">{crumb || title}</span>
           </nav>}
-          {title && <div className={homeBreadcrumb ? `${styles.pageHeader} ${styles.breadcrumbHeader}` : styles.pageHeader}>
+          {back && <Link className={styles.back} to={back.to}><span aria-hidden="true">‹  </span>{back.label}</Link>}
+          {title && <div className={`${styles.pageHeader} ${back ? styles.backHeader : homeBreadcrumb ? styles.breadcrumbHeader : ''}`}>
             <div><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</div>
             {actions && <div className={styles.pageActions}>{actions}</div>}
           </div>}

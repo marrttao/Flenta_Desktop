@@ -13,7 +13,7 @@
 .balance { margin-top: 4px; font-size: 38px; font-weight: 500; line-height: 52px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .number { margin-top: 28px; font-size: 18px; font-weight: 500; line-height: 25px; white-space: pre; }
 .bankCardBottom { display: flex; justify-content: space-between; margin: 16px 34px 0 0; font-size: 11px; font-weight: 600; line-height: 15px; }
-.bankCardBottom span:last-child { color: var(--muted); font-size: 12px; line-height: 16px; }
+.bankCardBottom span:last-child { color: #30275c; font-size: 12px; line-height: 16px; }
 
 /* Card overview 568×274 */
 .overview { height: 274px; padding: 20px 24px 0; border-radius: 16px; background: var(--surface); }
@@ -28,7 +28,7 @@
 .details dt { color: var(--muted); }
 .details dd { margin: 0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
 .cardActions { display: grid; grid-template-columns: minmax(0, 230fr) minmax(0, 266fr); gap: 24px; margin-top: 17px; }
-.cardActions button { min-height: 44px; }
+.cardActions > * { min-height: 44px; }
 
 /* Recent card activity 720×350 */
 .activity { min-height: 350px; padding: 22px 24px 8px; border-radius: 16px; background: var(--surface); }
@@ -37,7 +37,6 @@
 .viewAll { margin-right: 23px; color: var(--accent) !important; font-size: 12px; font-weight: 600; }
 .activityGrid { display: grid; grid-template-columns: minmax(0, 332fr) minmax(0, 212fr) minmax(0, 128fr); column-gap: 8px; }
 .activityHeader { margin-top: 25px; height: 30px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 15px; }
-.activityHeader span:last-child { text-align: right; }
 .activityRow { align-items: center; height: 55px; border-bottom: 1px solid var(--line); }
 .activityHeader + .activityRow { height: 63px; padding-top: 8px; }
 .activityRow:last-child { border-bottom: 0; }
@@ -46,22 +45,19 @@
 .merchant strong { display: block; font-size: 13px; font-weight: 600; line-height: 18px; }
 .merchant small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .activityDate { color: var(--muted); font-size: 12px; line-height: 16px; }
-.activityAmount { font-size: 13px; font-weight: 500; line-height: 18px; text-align: right; overflow-wrap: anywhere; }
+.activityAmount { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
 
 /* Card controls 392×350 */
 .controls { min-height: 350px; padding: 22px 24px 20px; border-radius: 16px; background: var(--surface); }
-.controlRow { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 37px; margin-top: 31px; }
-.controlRow:first-of-type { margin-top: 32px; }
-.controlRow strong { display: block; font-size: 13px; font-weight: 500; line-height: 18px; }
-.controlRow small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 15px; }
-.toggle { position: relative; width: 44px; height: 24px; flex-shrink: 0; margin-right: 2px; border-radius: 20px; background: var(--line); }
-.toggle::after { content: ''; position: absolute; top: 4px; left: 4px; width: 16px; height: 16px; border-radius: 12px; background: var(--text); }
-.limit { display: flex; justify-content: space-between; gap: 12px; margin-top: 31px; padding-top: 19px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 16px; }
+.controls h2 + div { margin-top: 14px; }
+.controls > div:not(.limit) { min-height: 68px; padding: 0; }
+.limit { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 16px; }
 .limit strong { color: var(--text); font-size: 13px; font-weight: 600; }
-.controlActions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 20px; }
-.requisites { display: grid; gap: 6px; margin: 22px 0; }
-.requisites dt { color: var(--muted); font-size: 12px; }
-.requisites dd { margin: 0 0 12px; font-size: 20px; letter-spacing: .03em; }
+
+/* Manage your card 1136×124 */
+.manage { margin-top: 24px; padding: 14px 24px 23px; border-radius: 16px; background: var(--surface); }
+.manage h2 { margin-bottom: 16px; font-size: 20px; font-weight: 600; line-height: 27px; }
+.manage > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 
 @media (max-width: 1100px) {
   .grid, .lower { grid-template-columns: minmax(0, 1fr); }

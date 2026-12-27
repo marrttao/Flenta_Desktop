@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import type { Account, Card, DashboardModel } from '../../dashboard/model/useDashboard'
-import { bankingError, parseAmount } from '../../banking/utils/banking.js'
+import { parseAmount } from '../../banking/utils/banking.js'
 import { Dialog } from '../../workspace/ui/Dialog'
 import { Feedback } from '../../workspace/ui/WorkspaceControls'
 import ui from '../../workspace/ui/Workspace.module.css'
 import styles from './Cards.module.css'
 
-interface CardSecrets { number: string; cvv: string; expiryMonth: number; expiryYear: number }
+export interface CardSecrets { number: string; cvv: string; expiryMonth: number; expiryYear: number }
 
 export function AddCardDialog({ model: m, onCreated, onClose }: { model: DashboardModel; onCreated: (card: Card) => void; onClose: () => void }) {
   const t = m.text
@@ -51,37 +51,24 @@ export function TestPurchaseDialog({ model: m, card, onClose }: { model: Dashboa
   </Dialog>
 }
 
-export function CardDetailsDialog({ model: m, card, onClose }: { model: DashboardModel; card: Card; onClose: () => void }) {
-  const t = m.text
-  const [secrets, setSecrets] = useState<CardSecrets | null>(null)
+interface PasswordProps { card: Card; text: DashboardModel['text']; onConfirm: (password: string) => Promise<string>; onClose: () => void }
+
+/** Asks for the account password before card details are revealed; onConfirm resolves to an error message or ''. */
+export function CardPasswordDialog({ card, text: t, onConfirm, onClose }: PasswordProps) {
   const [error, setError] = useState('')
-  const [revealing, setRevealing] = useState(false)
-  const close = useRef(onClose)
-  useEffect(() => { close.current = onClose })
-  useEffect(() => {
-    if (!secrets) return
-    const timeout = window.setTimeout(() => close.current(), 60_000)
-    return () => window.clearTimeout(timeout)
-  }, [secrets])
-  return <Dialog title={t('Card details', 'Реквізити картки')} onClose={() => { if (!revealing) onClose() }}>
+  const [checking, setChecking] = useState(false)
+  return <Dialog title={t('Card details', 'Реквізити картки')} onClose={() => { if (!checking) onClose() }}>
     <Feedback error={error}/>
-    {secrets ? <>
-      <p className={ui.muted}>{t('These details will be hidden in 60 seconds.', 'Реквізити будуть приховані через 60 секунд.')}</p>
-      <dl className={styles.requisites}>
-        <dt>{t('Card number', 'Номер картки')}</dt><dd>{secrets.number.replace(/(.{4})/g, '$1 ').trim()}</dd>
-        <dt>CVV</dt><dd>{secrets.cvv}</dd>
-        <dt>{t('Valid through', 'Дійсна до')}</dt><dd>{String(secrets.expiryMonth).padStart(2, '0')}/{String(secrets.expiryYear).slice(-2)}</dd>
-      </dl>
-    </> : <form onSubmit={async event => {
-      event.preventDefault(); const data = new FormData(event.currentTarget); event.currentTarget.reset()
-      setRevealing(true); setError('')
-      try { setSecrets(await m.bank.requisites(card.id, String(data.get('password'))) as CardSecrets) }
-      catch (failure) { setError(bankingError(failure)) } finally { setRevealing(false) }
-    }}><fieldset disabled={revealing}>
+    <form onSubmit={async event => {
+      event.preventDefault(); const form = event.currentTarget; const password = String(new FormData(form).get('password')); form.reset()
+      setChecking(true); setError('')
+      const failure = await onConfirm(password)
+      if (failure) { setError(failure); setChecking(false) }
+    }}><fieldset disabled={checking}>
       <p className={ui.muted}>{t('Confirm your password to reveal details for', 'Підтвердь пароль для перегляду реквізитів картки')} {card.maskedNumber}.</p>
       <label>{t('Account password', 'Пароль облікового запису')}<input name="password" type="password" autoComplete="current-password" maxLength={128} required autoFocus/></label>
-      <button className={ui.buttonPrimary} type="submit">{revealing ? t('Checking…', 'Перевіряємо…') : t('Reveal details', 'Показати реквізити')}</button>
-    </fieldset></form>}
+      <button className={ui.buttonPrimary} type="submit">{checking ? t('Checking…', 'Перевіряємо…') : t('Reveal details', 'Показати реквізити')}</button>
+    </fieldset></form>
   </Dialog>
 }
 

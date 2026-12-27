@@ -9,6 +9,8 @@
   --bg: #15151e;
   --surface: #20202c;
   --surface-raised: #30275c;
+  --field-surface: #30275c;
+  --artwork-shade: .3;
   --control: #30275c;
   --line: #3d3b4d;
   --text: #f4f2fa;
@@ -46,6 +48,21 @@
   --avatar-bg: #514571;
   --scrim: rgb(13 12 24 / 77%);
   --logo: #f7f6fc;
+
+  --status-success: #1a4336;
+  --status-warning: #6c4b1e;
+  --status-danger: #602135;
+  --status-text: #f4f2fa;
+  --flow-warning: #ffd591;
+
+  --chart-1: #4f3cfb;
+  --chart-3: #e5dfff;
+  --chart-4: #b8f0d5;
+  --chart-5: #b9b5c9;
+  --chart-6: #ffd591;
+  --chart-7: #ffb8ca;
+  --card-face: #4f3cfb;
+  --card-motif: #a99aff;
 }
 
 :root[data-theme='light'] {
@@ -53,7 +70,9 @@
 
   --bg: #f7f6fc;
   --surface: #ffffff;
-  --surface-raised: #ffffff;
+  --surface-raised: #e8e4ff;
+  --field-surface: #ffffff;
+  --artwork-shade: .1;
   --control: #e8e4ff;
   --line: #dcd8e9;
   --text: #24213a;
@@ -64,7 +83,7 @@
   --brand: #5146e5;
   --on-brand: #ffffff;
   --on-action: #ffffff;
-  --knob: #ffffff;
+  --knob: #24213a;
   --brand-gradient: linear-gradient(90deg, #5146e5 0%, #4d55b8 50%, #86e3c0 100%);
 
   --success-fg: #176745;
@@ -87,8 +106,23 @@
 
   --hover: #ece9fb;
   --hover-raised: #ddd6fb;
-  --search-bg: #ffffff;
+  --search-bg: rgb(232 228 255 / 60%);
   --avatar-bg: #e8e4ff;
   --scrim: rgb(36 33 58 / 45%);
   --logo: #24213a;
+
+  --status-success: #c1f7da;
+  --status-warning: #ffe8bb;
+  --status-danger: #fbd3d9;
+  --status-text: #24213a;
+  --flow-warning: #7a4a0e;
+
+  --chart-1: #4f3cfb;
+  --chart-3: #30275c;
+  --chart-4: #b8f0d5;
+  --chart-5: #625e75;
+  --chart-6: #ffd591;
+  --chart-7: #ffb8ca;
+  --card-face: linear-gradient(297deg, #d6ceff 0%, #a99aff 50%, #5c4fc4 100%);
+  --card-motif: #4f3cfb;
 }

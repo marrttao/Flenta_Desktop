@@ -24,7 +24,7 @@ export const faq: FaqEntry[] = [
     answer: ['Choose two of your accounts in different currencies and review the exchange. The quote uses the official NBU rate and is valid for a limited time.', 'Обери два свої рахунки в різних валютах і розрахуй обмін. Розрахунок використовує офіційний курс НБУ та діє обмежений час.'] },
   { id: 'statement', topic: 'account',
     question: ['Where can I download my statement?', 'Де завантажити виписку?'],
-    answer: ['On Home, choose Statement under Quick actions and select your dates to download all transactions in that period as CSV (up to 10,000 rows).', 'На головній обери «Виписка» у швидких діях і вкажи дати для завантаження всіх операцій за період у CSV (до 10 000 рядків).'] },
+    answer: ['On Home, choose Statement under Services and select your dates to download all transactions in that period as CSV (up to 10,000 rows).', 'На головній обери «Виписка» в розділі «Сервіси» і вкажи дати для завантаження всіх операцій за період у CSV (до 10 000 рядків).'] },
   { id: 'verification', topic: 'account',
     question: ['Why do I need to verify my identity?', 'Навіщо підтверджувати особу?'],
     answer: ['Identity verification (KYC) is required before you can use accounts, cards and transfers. You can check its status in Settings.', 'Підтвердження особи (KYC) потрібне для доступу до рахунків, карток і переказів. Статус можна переглянути в налаштуваннях.'] },
@@ -33,5 +33,5 @@ export const faq: FaqEntry[] = [
     answer: ['Open Settings and choose Change next to Password in the Security section.', 'Відкрий «Налаштування» й натисни «Змінити» біля пароля в розділі «Безпека».'] },
   { id: 'phone', topic: 'account',
     question: ['How do I change my phone number?', 'Як змінити номер телефону?'],
-    answer: ['Open Settings → Account preferences, enter your international phone number and choose Save preferences. This is a contact number; it does not replace your email sign-in.', 'Відкрий «Налаштування» → «Налаштування рахунку», введи міжнародний номер і натисни «Зберегти налаштування». Це контактний номер, він не замінює вхід за email.'] },
+    answer: ['Open Settings, enter your international phone number under Personal information and choose Save changes. This is a contact number; it does not replace your email sign-in.', 'Відкрий «Налаштування», введи міжнародний номер в особистих даних і натисни «Зберегти зміни». Це контактний номер, він не замінює вхід за email.'] },
 ]

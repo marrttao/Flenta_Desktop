@@ -2,6 +2,8 @@
 .home { color: var(--text); }
 .row { display: grid; grid-template-columns: minmax(0, 652fr) minmax(0, 460fr); gap: 24px; }
 .lower { margin-top: 38px; align-items: start; }
+.sectionHead { display: flex; align-items: center; justify-content: space-between; }
+.viewAll { margin-right: 7px; color: var(--accent) !important; font-size: 16px; font-weight: 500; line-height: 22px; }
 .home h2.sectionTitle { margin: 0; font-size: 24px; font-weight: 700; line-height: 33px; }
 .error { margin: 0 0 16px; padding: 12px 16px; border: 1px solid var(--danger-border); border-radius: 12px; background: var(--danger-surface); color: var(--danger-fg); font-size: 13px; overflow-wrap: anywhere; }
 .notice { margin: 0 0 16px; padding: 12px 16px; border: 1px solid var(--notice-border); border-radius: 12px; background: var(--notice-surface); color: var(--notice-text); font-size: 13px; }
@@ -27,7 +29,7 @@
 .widgetBody p { max-width: 225px; margin: 3px 0 0; color: var(--muted); font-size: 10.5px; line-height: 14px; }
 .spendingValue { font-size: 32px; font-weight: 600; line-height: 1.2; }
 .widgetFooter { display: flex; align-items: center; justify-content: space-between; gap: 9px; height: 18px; color: var(--muted); font-size: 10.5px; }
-.widgetLink { display: inline-flex; align-items: center; gap: 3px; color: var(--accent); font-weight: 600; }
+.widgetLink { display: inline-flex; align-items: center; gap: 3px; color: var(--accent) !important; font-weight: 600; }
 
 /* Recent transactions */
 .table { width: 100%; margin-top: 27px; border-collapse: collapse; table-layout: fixed; background: var(--surface); font-size: 12px; }
@@ -42,14 +44,19 @@
 .statusRejected { background: #fee2e2; }
 .statusOther { background: #f3e8ff; }
 .emptyRow td { height: 108px; color: var(--muted); text-align: center; white-space: normal; }
-.historyTitle { font-size: 21px; }
-.historySummary { display: flex; flex-direction: column; gap: 16px; }
-.historySummary p { margin: 0; }
-.historyPagination { display: flex; justify-content: flex-end; margin-top: 16px; gap: 12px; }
 
 /* Quick actions */
-.actions { display: grid; gap: 8.5px; margin-top: 19px; padding: 16px 16px 24px; border-radius: 16px; background: var(--surface); }
-.action { display: flex; align-items: center; gap: 9px; height: 50px; padding: 9px; border: .75px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); text-align: left; font: inherit; cursor: pointer; }
+.actions { display: grid; gap: 8.5px; margin-top: 19px; padding: 16px 16px 3px; border-radius: 16px; background: var(--surface); }
+.services { display: grid; gap: 2px; margin-top: 52px; padding: 15px 16px 9px; border-radius: 16px; background: var(--surface); }
+.home .services h2 { margin: 0 0 6px; font-size: 20px; font-weight: 600; line-height: 27px; }
+.ratesPanel { height: 106px; margin-top: 10px; padding: 14px 16px; border-radius: 16px; background: var(--surface); }
+.ratesHead { display: grid; grid-template-columns: minmax(0, 364fr) minmax(0, 256fr); align-items: center; }
+.home .ratesHead h2 { margin: 0; font-size: 20px; font-weight: 600; line-height: 27px; }
+.ratesHead span { color: var(--muted); font-size: 14px; font-weight: 500; line-height: 19px; }
+.ratesRow { display: grid; grid-template-columns: minmax(0, 168fr) minmax(0, 230fr) minmax(0, 222fr); margin-top: 18px; font-size: 16px; line-height: 22px; }
+.ratesRow strong { font-weight: 500; }
+.ratesRow a { color: var(--accent); font-weight: 500; white-space: nowrap; }
+.action { display: flex; align-items: center; gap: 9px; height: 49.5px; padding: 9px; border: .75px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); text-align: left; font: inherit; cursor: pointer; }
 .action:hover:not(:disabled) { background: var(--hover); }
 .action:disabled { cursor: not-allowed; }
 .action:disabled .actionText { opacity: .55; }
@@ -65,6 +72,8 @@
   .cardBalance { font-size: 40px; }
 }
 @media (max-width: 640px) {
+  .ratesPanel { height: auto; }
+  .ratesHead, .ratesRow { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .table :is(th, td) { padding-inline: 6px; }
   .table th:nth-child(4) { white-space: normal; }
 }

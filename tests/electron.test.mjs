@@ -1,11 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { backendOrigin, navigate, rendererOrigin, trusted, verificationOrigin } from '../electron/navigation.mjs'
 import { renderer } from '../electron/renderer.mjs'
 
 test('Desktop API accepts local HTTP or HTTPS origins only', () => {
   assert.equal(backendOrigin(), 'http://127.0.0.1:5080')
   assert.equal(backendOrigin('https://api.example.test/'), 'https://api.example.test')
+  const { flenta } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+  assert.equal(backendOrigin(flenta.api), flenta.api)
   for (const value of [rendererOrigin, 'http://example.test', 'file:///app', 'https://example.test/api', 'https://user@example.test', 'https://example.test/?q']) {
     assert.throws(() => backendOrigin(value))
   }

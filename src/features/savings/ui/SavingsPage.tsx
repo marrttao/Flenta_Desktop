@@ -53,6 +53,7 @@ export function SavingsPage() {
           <dt>{t('Progress', 'Прогрес')}</dt><dd>{new Intl.NumberFormat(model.locale, { style: 'percent', maximumFractionDigits: 1 }).format(selected.progressPercent / 100)}</dd>
         </dl>
         <progress max={selected.target} value={Math.min(selected.balance, selected.target)} aria-label={t('Progress toward your goal', 'Прогрес накопичення')}/>
+        <small>{t(`Keep going — you are ${Math.round(selected.progressPercent)}% of the way there.`, `Так тримати — уже ${Math.round(selected.progressPercent)}% шляху.`)}</small>
       </aside>
     </div>}
     <SavingsPanel model={model}/>

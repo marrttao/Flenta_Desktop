@@ -1,4 +1,5 @@
 import { app, BrowserWindow, dialog, ipcMain, session, shell } from 'electron'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { renderer } from './renderer.mjs'
 import { backendOrigin, navigate, rendererOrigin, trusted, verificationOrigin } from './navigation.mjs'
@@ -77,8 +78,10 @@ if (app.requestSingleInstanceLock()) {
   })
   app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit() })
   app.whenReady().then(() => {
+    // The build stores the default API address in package.json; the environment variable overrides it.
+    const { flenta } = JSON.parse(readFileSync(join(app.getAppPath(), 'package.json'), 'utf8'))
     session.defaultSession.protocol.handle('http', renderer(
-      join(app.getAppPath(), 'dist-electron'), backendOrigin(process.env.FLENTA_DESKTOP_API)))
+      join(app.getAppPath(), 'dist-electron'), backendOrigin(process.env.FLENTA_DESKTOP_API || flenta?.api)))
     app.on('activate', () => { if (!mainWindow) void createWindow() })
     return createWindow()
   }).catch(error => {

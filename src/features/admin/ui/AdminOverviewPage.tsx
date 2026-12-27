@@ -1,7 +1,7 @@
 import { useCallback } from 'react'
 import { useAuth } from '../../auth/providers/authContext'
 import { useWorkspaceText } from '../../workspace/model/useWorkspaceText'
-import { Icon } from '../../workspace/ui/Icon'
+import { FlowIcon } from '../../workspace/ui/FlowIcon'
 import { transactionLabel } from '../../banking/utils/transactionLabel'
 import { adminApi } from '../api/adminApi'
 import { useAdminLoad } from '../model/useAdmin'
@@ -22,12 +22,12 @@ export function AdminOverviewPage() {
   const integer = (value: number) => value.toLocaleString(locale)
   const metrics = [
     { label: t('Total Clients', 'Усього клієнтів'), value: data && integer(data.totalClients),
-      caption: data?.totalClients === 0 ? t('No clients registered', 'Зареєстрованих клієнтів немає') : t('Registered clients', 'Зареєстровані клієнти'), icon: 'user' as const },
+      caption: data?.totalClients === 0 ? t('No clients registered', 'Зареєстрованих клієнтів немає') : t('Registered clients', 'Зареєстровані клієнти'), icon: 'users-01' as const },
     { label: t('Verified KYC Clients', 'Клієнти з підтвердженим KYC'), value: data && integer(data.verifiedKycClients),
       caption: data?.verifiedKycClients ? t((data.verifiedKycClients / data.totalClients * 100).toFixed(1) + '% of all clients',
         (data.verifiedKycClients / data.totalClients * 100).toFixed(1) + '% усіх клієнтів')
-        : t('No verified clients yet', 'Підтверджених клієнтів поки немає'), icon: 'shield' as const },
-    { label: t('Today’s Transactions', 'Операцій сьогодні'), value: data && integer(data.todayTransactions), caption: date, icon: 'refresh' as const },
+        : t('No verified clients yet', 'Підтверджених клієнтів поки немає'), icon: 'user-check-01' as const },
+    { label: t('Today’s Transactions', 'Операцій сьогодні'), value: data && integer(data.todayTransactions), caption: date, icon: 'refresh-ccw-01' as const },
   ]
   const activityCaption = loading ? t('Loading the latest activity…', 'Завантажуємо останню активність…')
     : failed ? t('Activity is currently unavailable', 'Дані про активність недоступні')
@@ -38,7 +38,7 @@ export function AdminOverviewPage() {
     : t((data?.recentTransactions.length ?? 0) + ' most recent transactions', (data?.recentTransactions.length ?? 0) + ' останніх операцій')
   return <>
     <section className={styles.metrics} aria-label={t('Overview statistics', 'Загальна статистика')} aria-busy={loading}>
-      {metrics.map(metric => <article key={metric.label} className={styles.metric}><Icon name={metric.icon} size={20}/><h2>{metric.label}</h2>
+      {metrics.map(metric => <article key={metric.label} className={styles.metric}><FlowIcon name={metric.icon} size={20}/><h2>{metric.label}</h2>
         {loading ? <><span className={styles.metricSkeleton}/><span className={styles.skeleton}/></> : <><strong>{metric.value ?? '—'}</strong>
           <p>{failed ? t('Unavailable', 'Недоступно') : metric.caption}</p></>}</article>)}
     </section>

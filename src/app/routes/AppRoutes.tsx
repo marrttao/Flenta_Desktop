@@ -7,22 +7,24 @@ import { useAuth } from '../../features/auth/providers/authContext'
 import { ProtectedRoute } from '../../features/auth/components/ProtectedRoute'
 import { SignInPage } from '../../features/auth/ui/SignInPage'
 import { SignUpPage } from '../../features/auth/ui/SignUpPage'
-import { ConfirmEmailPage } from '../../features/auth/pages/ConfirmEmailPage.jsx'
-import { ForgotPasswordPage } from '../../features/auth/pages/ForgotPasswordPage.jsx'
-import { ResetPasswordPage } from '../../features/auth/pages/ResetPasswordPage.jsx'
-import { ChangePasswordPage } from '../../features/auth/pages/ChangePasswordPage.jsx'
-import { DashboardPage, TransactionsPage } from '../../features/dashboard/ui/DashboardPage'
+import { ChangePasswordPage, ConfirmEmailPage, ForgotPasswordPage, ResetPasswordPage } from '../../features/auth/ui/RecoveryPages'
+import { SplashScreen, WelcomePage } from '../../features/auth/ui/Onboarding'
+import { DashboardPage } from '../../features/dashboard/ui/DashboardPage'
 import { TopUpPage } from '../../features/dashboard/ui/TopUpPage'
 import { StatementPage } from '../../features/dashboard/ui/StatementPage'
+import { TransactionsPage } from '../../features/transactions/ui/TransactionsPage'
+import { AnalyticsPage } from '../../features/analytics/ui/AnalyticsPage'
 import { CardsPage } from '../../features/cards/ui/CardsPage'
+import { CardSettingsPage, CardLimitsPage, CardPinPage, CardOrderPage, CardDesignPage, CardWalletsPage, CardTypePage, CardDetailsPage } from '../../features/cards/ui/CardFlowPages'
 import { TransfersPage } from '../../features/transfers/ui/TransfersPage'
 import { CurrencyExchangePage } from '../../features/currency/ui/CurrencyExchangePage'
 import { SupportPage } from '../../features/support/ui/SupportPage'
 import { SessionsPage } from '../../features/settings/ui/SessionsPage'
 import { SettingsPage } from '../../features/settings/ui/SettingsPage'
+import { PhotoSettingsPage, PasswordSettingsPage, TwoFactorSettingsPage, VerificationSettingsPage, LanguageSettingsPage, CurrencySettingsPage, NotificationSettingsPage } from '../../features/settings/ui/SettingsDetailPages'
 import { KycProvider } from '../../features/kyc/components/KycProvider.jsx'
 import { useKyc } from '../../features/kyc/components/kycContext'
-import { KycPage } from '../../features/kyc/pages/KycPage.jsx'
+import { KycPage } from '../../features/kyc/ui/KycPage'
 import { PaymentsPage } from '../../features/payments/ui/PaymentsPage'
 import { NotificationsPage } from '../../features/notifications/ui/NotificationsPage'
 import { SavingsPage } from '../../features/savings/ui/SavingsPage'
@@ -32,7 +34,8 @@ const AdminRoutes = lazy(() => import('../../features/admin/ui/AdminRoutes').the
 export function AppRoutes() {
   const { text: t } = useWorkspaceText()
   const path = usePathname()
-  const { user } = useAuth()
+  const { user, isRestoringSession } = useAuth()
+  if (isRestoringSession && !user) return <SplashScreen/>
   if (user?.mfaEnabled && !user.mfaVerified) return <MfaPage key={user.id}/>
   if (path === '/admin' || path.startsWith('/admin/')) return <Suspense fallback={<p role="status">{t('Loading…', 'Завантаження…')}</p>}><AdminRoutes /></Suspense>
   return <KycProvider><ApplicationRoutes /></KycProvider>
@@ -46,13 +49,29 @@ function ApplicationRoutes() {
   const verified = status?.canAccess === true
   const [logoutError, setLogoutError] = useState('')
   const routes: Record<string, ReactNode> = {
-    '/': <DashboardPage key={user?.id || 'guest'} />,
+    '/': user ? <DashboardPage key={user.id} /> : <WelcomePage />,
     '/banking': <Navigate to="/" replace />,
     '/cards': <ProtectedRoute><CardsPage key={user?.id} /></ProtectedRoute>,
+    '/analytics': <ProtectedRoute><AnalyticsPage key={user?.id}/></ProtectedRoute>,
+    '/cards/settings': <ProtectedRoute><CardSettingsPage key={user?.id}/></ProtectedRoute>,
+    '/cards/limits': <ProtectedRoute><CardLimitsPage key={user?.id}/></ProtectedRoute>,
+    '/cards/pin': <ProtectedRoute><CardPinPage key={user?.id}/></ProtectedRoute>,
+    '/cards/order': <ProtectedRoute><CardOrderPage key={user?.id}/></ProtectedRoute>,
+    '/cards/design': <ProtectedRoute><CardDesignPage key={user?.id}/></ProtectedRoute>,
+    '/cards/wallets': <ProtectedRoute><CardWalletsPage key={user?.id}/></ProtectedRoute>,
+    '/cards/type': <ProtectedRoute><CardTypePage key={user?.id}/></ProtectedRoute>,
+    '/cards/details': <ProtectedRoute><CardDetailsPage key={user?.id}/></ProtectedRoute>,
     '/transfers': <ProtectedRoute><TransfersPage key={user?.id} /></ProtectedRoute>,
     '/exchange': <ProtectedRoute><CurrencyExchangePage key={user?.id} /></ProtectedRoute>,
     '/support': <SupportPage />,
     '/settings/sessions': <ProtectedRoute><SessionsPage key={user?.id} /></ProtectedRoute>,
+    '/settings/photo': <ProtectedRoute><PhotoSettingsPage key={user?.id}/></ProtectedRoute>,
+    '/settings/password': <ProtectedRoute><PasswordSettingsPage key={user?.id}/></ProtectedRoute>,
+    '/settings/two-factor': <ProtectedRoute><TwoFactorSettingsPage key={user?.id}/></ProtectedRoute>,
+    '/settings/verification': <ProtectedRoute><VerificationSettingsPage key={user?.id}/></ProtectedRoute>,
+    '/settings/language': <ProtectedRoute><LanguageSettingsPage key={user?.id}/></ProtectedRoute>,
+    '/settings/currency': <ProtectedRoute><CurrencySettingsPage key={user?.id}/></ProtectedRoute>,
+    '/settings/notifications': <ProtectedRoute><NotificationSettingsPage key={user?.id}/></ProtectedRoute>,
     '/settings': <ProtectedRoute><SettingsPage key={user?.id} /></ProtectedRoute>,
     '/auth/sign-in': <SignInPage />,
     '/auth/sign-up': <SignUpPage />,

@@ -24,7 +24,7 @@ const empty = { accounts: [] as Account[], cards: [] as Card[], transactions: []
 
 export function useDashboard(query?: string) {
   const { user, request, logout } = useAuth()
-  const { text, locale, format } = useWorkspaceText()
+  const { text, locale, format, money } = useWorkspaceText()
   const bank = useMemo(() => createBankingApi(request), [request])
   const operation = useMemo(() => createIdempotentRequest(request), [request])
   const [data, setData] = useState(empty)
@@ -100,6 +100,6 @@ export function useDashboard(query?: string) {
   function clearFeedback() { setError(''); setNotice('') }
   return { ...data, user, request, logout, bank, operation, finance: financeApi, goals, analytics,
     loading, loaded, busy, disabled, error, setError, goalsError, analyticsError, notice, offset, setOffset,
-    activeAccount, activeCard, selectAccount, selectCard, clearFeedback, refresh, run, format, locale, text }
+    activeAccount, activeCard, selectAccount, selectCard, clearFeedback, refresh, run, format, money, locale, text }
 }
 export type DashboardModel = ReturnType<typeof useDashboard>

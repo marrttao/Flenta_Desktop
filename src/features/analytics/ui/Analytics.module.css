@@ -1,0 +1,44 @@
+/* Analytics (Figma: app Desktop › Laptop · Analytics, 1440×1024). */
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; margin: -20px 38px 0 0; }
+.controls p { margin: 0; color: var(--muted); font-size: 16px; font-weight: 500; line-height: 22px; white-space: pre-wrap; }
+.controls div, .views { display: flex; gap: 12px; }
+.views { margin: 21px 0 27px; }
+.columns { display: grid; grid-template-columns: minmax(0, 720fr) minmax(0, 392fr); gap: 24px; align-items: start; }
+.columns h2 { font-size: 20px; font-weight: 600; line-height: 27px; }
+.panel { min-height: 440px; padding: 24px; border-radius: 16px; background: var(--surface); }
+.breakdown { display: grid; grid-template-columns: minmax(0, 306fr) minmax(0, 366fr); margin-top: 35px; }
+.donut { display: flex; flex-direction: column; align-items: center; padding: 16px 0 0 30px; color: var(--accent); font-size: 12px; font-weight: 500; line-height: 16px; text-align: center; }
+.donut > div { position: relative; width: 204px; height: 204px; }
+.donut p { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin: 0; color: var(--text); }
+.donut p strong { font-size: 20px; font-weight: 700; line-height: 27px; }
+.donut p small { color: var(--muted); font-size: 12px; line-height: 16px; }
+.donut > span { margin-top: 24px; }
+.donut .shareNote { margin-top: 44px; color: var(--muted); font-size: 14px; line-height: 19px; }
+.legend h3 { color: var(--muted); font-size: 16px; font-weight: 500; line-height: 22px; }
+.legend ul { display: grid; gap: 4px; margin: 12px -8px 0; padding: 0; list-style: none; }
+.legend li button { display: flex; align-items: center; gap: 12px; width: 100%; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: var(--text); font-size: 14px; line-height: 19px; text-align: left; }
+.legend li button:hover, .legend li button[aria-pressed='true'] { background: var(--highlight); }
+.legend li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.legend li strong { font-weight: 500; white-space: nowrap; }
+.legend p { margin: 20px 0 0; color: var(--muted); }
+.legend .allCategories { display: flex; width: 192px; margin: 32px 0 0 55px; }
+.panel h2.received { font-size: 24px; line-height: 33px; }
+.receivedNote { margin: 12px 0 0; color: var(--muted); font-size: 16px; line-height: 22px; }
+.income { display: grid; gap: 24px; width: 343px; max-width: 100%; margin-top: 38px; }
+.income article { display: flex; align-items: center; justify-content: space-between; min-height: 80px; }
+.income div { display: grid; gap: 4px; justify-items: start; }
+.income div + div { justify-items: end; }
+.income strong { font-size: 16px; font-weight: 600; line-height: 22px; }
+.income small { color: var(--muted); font-size: 12px; font-weight: 500; line-height: 16px; }
+.income b { color: var(--success-fg); font-size: 14px; font-weight: 500; line-height: 19px; }
+.income i { padding: 2px 6px; border-radius: 4px; background: var(--status-success); color: var(--success-fg); font-size: 12px; font-style: normal; font-weight: 500; line-height: 16px; }
+.flow { min-height: 440px; padding: 22px 24px 24px; border-radius: 16px; background: var(--surface); }
+.value { display: grid; gap: 8px; margin-top: 18px; padding: 16px; }
+.value small { color: var(--muted); font-size: 12px; font-weight: 500; line-height: 16px; }
+.value strong { font-size: 18px; font-weight: 600; line-height: 25px; }
+.flow p { margin: 8px 0 0; color: var(--accent); font-size: 14px; font-weight: 500; line-height: 19px; }
+.flow p.centered { font-size: 12px; line-height: 16px; text-align: center; }
+.flow > a { width: 256px; max-width: 100%; margin-top: 58px; }
+
+@media (max-width: 1100px) { .columns { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .breakdown { grid-template-columns: minmax(0, 1fr); gap: 24px; } .donut { padding: 0; } .controls { margin-right: 0; } .legend .allCategories { margin-left: 0; } }

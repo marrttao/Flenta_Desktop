@@ -6,7 +6,7 @@ import { useWorkspaceText } from '../../workspace/model/useWorkspaceText'
 import { Dialog } from '../../workspace/ui/Dialog'
 import { Feedback } from '../../workspace/ui/WorkspaceControls'
 import styles from './AdminWorkflow.module.css'
-export function AdminConfirmation({ title, path, payload, onClose, onDone, children:details }: { title: string; path: string; payload: object; onClose: () => void; onDone: () => void; children?: ReactNode }) {
+export function AdminConfirmation({ title, path, payload, onClose, onDone, defaultReason, children:details }: { defaultReason?: string; title: string; path: string; payload: object; onClose: () => void; onDone: () => void; children?: ReactNode }) {
   const { request } = useAuth()
   const { text: t } = useWorkspaceText()
   const operation = useMemo(() => createAdminOperation(request), [request])
@@ -18,7 +18,7 @@ export function AdminConfirmation({ title, path, payload, onClose, onDone, child
         e.preventDefault(); const data=new FormData(e.currentTarget); setBusy(true); setError('')
         try { await operation(path, { ...payload, reason: String(data.get('reason') || '').trim(), password: String(data.get('password') || '') }); onDone() }
         catch(failure) { setError(bankingError(failure)) } finally { setBusy(false) }
-      }}><fieldset disabled={busy}><label>{t('Audit reason', 'Причина для журналу')}<textarea name="reason" minLength={5} maxLength={1000} required rows={3}/></label>
+      }}><fieldset disabled={busy}><label>{t('Audit reason', 'Причина для журналу')}<textarea name="reason" defaultValue={defaultReason} minLength={5} maxLength={1000} required rows={3}/></label>
         <label>{t('Confirm your password', 'Підтвердь свій пароль')}<input name="password" type="password" autoComplete="current-password" required maxLength={128}/></label>
         <div className={styles.actions}><button type="button" onClick={onClose} disabled={busy}>{t('Cancel', 'Скасувати')}</button><button className={styles.primary} disabled={busy}>{busy ? t('Processing…', 'Обробка…') : t('Confirm action', 'Підтвердити дію')}</button></div>
       </fieldset></form>

@@ -10,6 +10,9 @@ import { FaqAccordion } from './FaqAccordion'
 import { faq, type FaqTopic } from './supportCopy'
 import styles from './Support.module.css'
 import { SupportRequests } from './SupportRequests'
+import { HelpCenter } from './HelpCenter'
+import { useAuth } from '../../auth/providers/authContext'
+import { useKyc } from '../../kyc/components/kycContext'
 
 type ServiceState = 'checking' | 'up' | 'down'
 
@@ -64,7 +67,10 @@ function SupportContent({ initialQuery }: { initialQuery: string }) {
 export function SupportPage() {
   const { text: t } = useWorkspaceText()
   const [params] = useSearchParams()
+  const { user } = useAuth()
+  const { status } = useKyc()
   const q = params.get('q') || ''
+  if (!user || status && !status.canAccess) return <HelpCenter key={q} initialQuery={q}/>
   return <WorkspaceLayout section="support" title={t('Support', 'Допомога')} subtitle={t('A little help, whenever you need it.', 'Трохи допомоги, коли вона потрібна.')} actions={<ServiceStatus/>}>
     <SupportContent key={q} initialQuery={q}/>
   </WorkspaceLayout>

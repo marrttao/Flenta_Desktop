@@ -26,7 +26,7 @@ Start [Flenta_Backend](https://github.com/marrttao/Flenta_Backend) locally, then
     npm run desktop:install
     npm run desktop
 
-The desktop build precompiles the React renderer into `dist-electron`. Electron serves this bundle inside its own session at the logical origin `http://127.0.0.1:5191`. There is no listening HTTP server or Vite runtime. Requests under `/api/` go to `http://127.0.0.1:5080` by default. Set the process environment variable `FLENTA_DESKTOP_API` before launch to use a different backend. Supply only an HTTPS origin or a local HTTP origin on 127.0.0.1 without credentials, paths, query strings or fragments. The browser setting VITE_API_BASE_URL does not control Electron.
+The desktop build precompiles the React renderer into `dist-electron`. Electron serves this bundle inside its own session at the logical origin `http://127.0.0.1:5191`. There is no listening HTTP server or Vite runtime. Requests under `/api/` go to `http://127.0.0.1:5080` by default. The default comes from `flenta.api` in `package.json`. Set the process environment variable `FLENTA_DESKTOP_API` before launch to use a different backend. Supply only an HTTPS origin or a local HTTP origin on 127.0.0.1 without credentials, paths, query strings or fragments. The browser setting VITE_API_BASE_URL does not control Electron.
 
 Use the toolbar arrows, Alt+Left/Right on Windows or Command+[ and Command+] on macOS. The sandboxed preload exposes only back, forward and a subscription to history availability. Main checks the originating window, frame, URL and requested direction.
 
@@ -35,6 +35,7 @@ Use the toolbar arrows, Alt+Left/Right on Windows or Command+[ and Command+] on 
 Run `npm ci` with Node 22.12+ on the target OS. Run `npm run desktop:install` for local source launches. Run `npm run typecheck`, `npm run lint` and `npm test` before packaging.
 
 - Windows x64 — `npm run dist:win` produces the NSIS installer in `release/`. Without a Windows code signing certificate this build is unsigned.
+- To build an installer for a deployed API, pass its address: `npm run dist:win -- -c.extraMetadata.flenta.api=https://api.example.com` (the same option works with `dist:mac`). Without it the installed app expects the API on this computer at `http://127.0.0.1:5080`.
 - macOS — `npm run dist:mac` builds separate arm64 and x64 DMGs in `release/`. Use a Mac with Xcode command-line tools and an Apple Developer Program membership for distribution. Install a Developer ID Application certificate and private key in the signing keychain. Hardened runtime and JIT entitlements are configured in this project.
 - For notarization, supply APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD and APPLE_TEAM_ID from the release environment. Never store signing secrets in the renderer or in Git. Electron Builder uses notarytool after signing when credentials are supplied. Check both builds with `codesign --verify --deep --strict --verbose=2 "Flenta.app"`, `xcrun stapler validate "Flenta.app"` and `spctl --assess --type execute --verbose "Flenta.app"` on macOS. Packaging does not publish artifacts.
 
